@@ -27,7 +27,7 @@ void compute_git_repo_path(char * executable_path,
 }
 
 
-void read_print_graph_file(char * graph_file_name) {
+void read_print_graph_file(char * graph_file_name, FILE *fp) {
       
   FILE* f;
 
@@ -59,7 +59,7 @@ void read_print_graph_file(char * graph_file_name) {
   // Lecture de la premiere ligne du fichier : 
   // nombre de sommets et nombre d'aretes 
   fscanf(f,"%d %d", &nb_vertices, &nb_edges);
-  printf("nb_vertices = %d, nb_edges = %d\n", nb_vertices, nb_edges);
+  fprintf(fp, "%d %d\n", nb_vertices, nb_edges);
 
   // On saute la fin de la première ligne,
   // y compris le caractère de retour à la ligne '\n',
@@ -69,7 +69,8 @@ void read_print_graph_file(char * graph_file_name) {
   // Lecture de la 2ème ligne : 
   // texte "Sommets du graphe" qui ne sert a rien.
   // ... mais il conviendrait de vérifier qu'elle est correcte...
-  fgets(tmp_string,511,f); 
+  fgets(tmp_string,511,f);
+  fprintf(fp,"Sommets du graphe\n");
 
   // Lecture des sommets du graphe :
   for(int i = 0; i < nb_vertices; i++) {
@@ -93,11 +94,12 @@ void read_print_graph_file(char * graph_file_name) {
     }
     // vertex_name contient desormais le nom du sommet, espaces eventuels inclus.
 
-    printf("vertex_id = %d, vertex_latitude = %lf, vertex_longitude = %lf, vertex_name = %s\n", vertex_id, vertex_latitude, vertex_longitude, vertex_name);
+    fprintf(fp, "%d %lf %lf %s\n", vertex_id, vertex_latitude, vertex_longitude, vertex_name);
   }
 
   // Lecture d'une ligne de texte "arc du graphe : départ arrivée valeur"
   fgets(tmp_string,511,f);
+  fprintf(fp,"arc du graphe : départ arrivée valeur\n");
 
   // Lecture des arcs du graphe :
   for(int i = 0; i < nb_edges; i++) {
@@ -107,7 +109,7 @@ void read_print_graph_file(char * graph_file_name) {
     // edge_id_arrival le sommet d'arrivée
     // et edge_cost le coût de l'arc
 
-    printf("edge_id_departure = %d, edge_id_arrival = %d, edge_cost = %lf\n", edge_id_departure, edge_id_arrival, edge_cost);
+    fprintf(fp, "%d %d %lf \n", edge_id_departure, edge_id_arrival, edge_cost);
   }
 
   // printf("=> Lecture passée avec succès\n" );

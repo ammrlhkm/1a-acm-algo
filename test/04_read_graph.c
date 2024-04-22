@@ -5,10 +5,84 @@
 
 #include <read_graph.h>
 
-void test_read_print_graph_file(char * graph_file_name) {
+int compareFiles(FILE *fp1, FILE *fp2) 
+{ 
+    // fetching character of two file 
+    // in two variable ch1 and ch2 
+    char ch1 = getc(fp1); 
+    char ch2 = getc(fp2); 
+  
+    // error keeps track of number of errors 
+    // pos keeps track of position of errors 
+    // line keeps track of error line 
+    int error = 0, pos = 0, line = 1; 
+  
+    // iterate loop till end of file 
+    while (ch1 != EOF && ch2 != EOF) 
+    { 
+        pos++; 
+  
+        // if both variable encounters new 
+        // line then line variable is incremented 
+        // and pos variable is set to 0 
+        if (ch1 == '\n' && ch2 == '\n') 
+        { 
+            line++; 
+            pos = 0; 
+        } 
+  
+        // if fetched data is not equal then 
+        // error is incremented 
+        if (ch1 != ch2) 
+        { 
+            error++; 
+            printf("Line Number : %d \tError"
+               " Position : %d \n", line, pos); 
+        } 
+  
+        // fetching character until end of file 
+        ch1 = getc(fp1); 
+        ch2 = getc(fp2); 
+    } 
+  
+    // fprintf(stderr, "Total Errors : %d\n", error);
+    return error;
+} 
+
+
+void test_read_print_graph_file(char * graph_file_name, char * path_to_git_repository) {
   fprintf(stderr, "\n## Test de la fonction read_print_graph_file\n");
 
-  read_print_graph_file(graph_file_name);
+  // On redirige la sortie standard vers un fichier
+  char output_file_name[4096];
+  sprintf(output_file_name, "%s/%s", path_to_git_repository, "ressources/results/result_read_print_graph_file.result");
+  FILE *fp = fopen(output_file_name, "w");
+  if (fp == NULL) {
+    fprintf(stderr, "Erreur lors de l'ouverture du fichier %s\n", output_file_name);
+    exit(EXIT_FAILURE);
+  }
+
+  read_print_graph_file(graph_file_name, fp);
+  fclose(fp);
+
+  // On compare le fichier généré avec le fichier de graph utilisé pour le test
+  FILE *fp1 = fopen(output_file_name, "r");
+  FILE *fp2 = fopen(graph_file_name, "r");
+
+  if (fp1 == NULL || fp2 == NULL) {
+    fprintf(stderr, "Erreur lors de l'ouverture des fichiers %s et %s\n", output_file_name, graph_file_name);
+    exit(EXIT_FAILURE);
+  }
+
+  int errors = compareFiles(fp1, fp2);
+
+  // On vérifie qu'il n'y a pas d'erreur
+  fprintf(stderr, "<= Test : le fichier généré est identique au fichier de graphe utilisé pour le test\n");
+  assert(errors == 0);
+  fprintf(stderr, "=> Test passé avec succès\n");
+
+  fclose(fp1);
+  fclose(fp2);
 
   fprintf(stderr, "=> Test de la fonction read_print_graph_file passé avec succès\n");
 }
@@ -118,8 +192,10 @@ int main(int argc, char * argv[]) {
   // Construction du chemin vers le fichier graphe2.txt
   sprintf(graph_file_path, "%s/%s", path_to_git_repository, "graphes/graphe2.txt");
 
+
   // Test de la lecture de ce fichier avec read_print_graph_file
-  test_read_print_graph_file(graph_file_path);
+  test_read_print_graph_file(graph_file_path, path_to_git_repository);
+
 
   // Test de la lecture de ce fichier avec read_graph_file
   test_read_graph_file(graph_file_path, 

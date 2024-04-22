@@ -10,10 +10,11 @@ void compute_git_repo_path(char * executable_path,
   char *path_to_git_directory, 
   int size);
 
-// Cette fonction lit un fichier de graphe et affiche son contenu
+// Cette fonction lit un fichier de graphe et ecrire son contenu dans un fichier
 // PARAMS :
 //    graph_file_name : chemin vers le fichier de graphe
-void read_print_graph_file(char * graph_file_name);
+//    fp : fichier dans lequel écrire le contenu du fichier de graphe
+void read_print_graph_file(char * graph_file_name, FILE *fp);
 
 // Cette fonction lit un fichier de graphe et stocke son contenu
 // PARAMS :
