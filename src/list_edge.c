@@ -44,3 +44,145 @@ void list_edge_print(list_edge_t l) {
   printf(")\n");
 }
 
+// Precondition : list_edge non vide
+edge_t list_edge_first(list_edge_t l){
+  assert(!list_edge_is_empty(l));
+  return l->val;
+}
+
+// Precondition : list_edge non vide
+list_edge_t list_edge_next(list_edge_t l){
+  assert(!list_edge_is_empty(l));
+  return l->next;
+}
+
+// Precondition : list_edge non vide
+list_edge_t list_edge_del_first(list_edge_t l) {
+  list_edge_t p;
+  // Verification de la precondition "liste non vide", avec une assertion
+  assert(!list_edge_is_empty(l));
+
+  p = l->next;
+  free(l);
+  return p;
+}
+
+list_edge_t list_edge_find(list_edge_t l, edge_t e) {
+  list_edge_t p;
+  for( p=l; ! list_edge_is_empty(p); p=p->next) {
+    if(edge_equal(&(p->val), &e)) {
+      return p;
+    }
+  }
+  return NULL;
+}
+
+list_edge_t list_edge_delete(list_edge_t l) {
+  list_edge_t p = l;
+  int len = list_edge_length(l);
+  for(int i = 0; i<len; i++) {
+    p = list_edge_del_first(p);
+  }
+  return p;
+}
+
+int list_edge_count(list_edge_t l, edge_t e) { int nb=0;
+  list_edge_t p;
+  for(p=l; !list_edge_is_empty(p); p=p->next) {
+    if(edge_equal(&(p->val), &e)) {
+      nb++;
+    }
+  }
+  return nb;
+}
+
+list_edge_t list_edge_add_last(list_edge_t l, edge_t e) {
+  if(list_edge_is_empty(l)) {
+    l = list_edge_add_first(l, e);
+    return l;
+  }
+  
+  list_edge_t p;
+  for(p=l; NULL!=p->next; p=p->next);
+  list_edge_t new = calloc(1, sizeof(*new));
+  if (NULL==new) {
+    fprintf( stderr, "Fatal: Unable to allocate new list_edge link.\n" );
+    return l;
+  }
+  p->next = new;
+  new->val  = e;
+  new->next = NULL;
+  return l;
+}
+
+list_edge_t list_edge_concat(list_edge_t l1, list_edge_t l2) {
+  list_edge_t p = l1, c = p;
+  if(list_edge_is_empty(l1)) return l2;
+  for(p = l1; NULL!=p->next; p = p->next);
+  p->next = l2;
+  return c;
+}
+
+list_edge_t list_edge_copy(list_edge_t l) { 
+  list_edge_t copy = NULL;
+  list_edge_t p = NULL;
+  while(NULL!=l) {
+    if(list_edge_is_empty(copy)) {
+      copy = list_edge_add_first(copy, l->val);
+      p = copy;
+    }
+    else {
+      p->next = calloc(1, sizeof(*p));
+      p = p->next;
+      p->val = l->val;
+      p->next = NULL;
+    }
+    l = l->next;
+  }
+  return copy;
+}
+
+list_edge_t orderedlist_edge_add(list_edge_t l, edge_t e) {
+  if(list_edge_is_empty(l) || e.cost<l->val.cost) l = list_edge_add_first(l, e);
+  else {
+    list_edge_t p = l;
+    while(NULL!=p->next) {
+      if(edge_compare(&e, &(p->next->val))<=0) {
+        p->next = list_edge_add_first(p->next, e);
+        return l;
+      }
+      p = p->next;
+    }
+    list_edge_add_last(l, e);
+  }
+  return l;
+}
+
+list_edge_t list_edge_remove_n(list_edge_t l, int n) {
+  // 1st case : if list is empty
+  if(list_edge_is_empty(l)) return l;
+
+  // 2nd case : if n is the first element
+  list_edge_t p = l;
+  if(1==n) {
+    l = l->next;
+    free(p);
+    return l;
+  }
+
+  // 3rd case : if n is not the first element
+  do {
+    n--;
+    if(1==n) {
+      list_edge_t rem = p->next;
+      p->next = rem->next;
+      free(rem);
+      return l;
+    }
+    p = p->next;
+  } while(NULL!=p->next);
+
+  // 4th case : n is superior than list's size
+  fprintf(stderr, "[ERROR]\tn is superior than list's size.\n");
+  return l;
+}

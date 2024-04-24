@@ -27,9 +27,18 @@ int edge_is_valid(edge_t e) {
 }
 
 void edge_print(edge_t e) { 
-  printf("[ Deperture:%d ; Arrival:%d ; Cost:%lf ]", 
+  printf("[ Departure:%d ; Arrival:%d ; Cost:%lf ]", 
     e.id_departure, 
     e.id_arrival, 
     e.cost);
 }
 
+int edge_equal(edge_t* e1, edge_t* e2) {
+  return (  e1->id_arrival==e2->id_arrival
+    &&  e1->id_departure==e2->id_departure
+    &&  e1->cost==e2->cost);
+}
+
+int edge_compare(edge_t* e1, edge_t* e2) {
+  return e1->cost-e2->cost;
+}

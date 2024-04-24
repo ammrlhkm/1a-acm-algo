@@ -1,6 +1,8 @@
 #ifndef _EDGE_H
 #define _EDGE_H
 
+#include <assert.h>
+
 // Definition du type arc
 typedef struct {
   int id_departure, id_arrival;
@@ -25,5 +27,9 @@ int edge_is_valid(edge_t e);
 // Affiche l'arc e
 void edge_print(edge_t e);
 
+/* Teste si 2 arcs sont identiques */
+int edge_equal(edge_t*, edge_t*);
 
+/* Compare 2 arcs : coût total */
+int edge_compare(edge_t*, edge_t*);
 #endif
