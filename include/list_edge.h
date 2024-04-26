@@ -1,6 +1,8 @@
 #ifndef _LIST_EDGE_H
 #define _LIST_EDGE_H
 
+#include <stddef.h>
+
 #include "edge.h"
 
 // Définitinon du type liste d'arcs
