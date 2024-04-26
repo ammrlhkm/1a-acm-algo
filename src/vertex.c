@@ -1,15 +1,17 @@
 #include "vertex.h"
+#include <string.h>
 
 // création d'un sommet
 vertex_t vertex_new(char *Name, double X, double Y)
 {
-    vertex_t v;
-    v->name = calloc(strlen(Name) + 1, sizeof(char)); // on alloue la mémoire pour le nom
-    if (v->name == NULL)
+    vertex_t v = NULL;
+    v = (vertex_t)malloc(sizeof(*v));
+    if (v == NULL)
     {
+        fprintf(stderr, "vertex_new : error allocating vertex\n");
         return NULL;
     }
-    v->name = Name;
+    v->name = strdup(Name);
     v->x = X;
     v->y = Y;
     v->edges = list_edge_new();
@@ -26,6 +28,7 @@ int vertex_is_empty(vertex_t v)
 vertex_t delete_vertex(vertex_t v)
 {
     list_edge_delete(v->edges); // on libére d'abord la liste des arcs
+    free(v->name);              // on libére le nom
     free(v);                    // on libére après le sommet
     return NULL;
 }
@@ -61,6 +64,7 @@ vertex_t add_edge_to_vertex(vertex_t v, edge_t e)
 {
     assert(v != NULL);
     v->edges = list_edge_add_last(v->edges, e);
+    // REVIEW: Utiliser list_edge_add_first plutôt que list_edge_add_last?
     return v;
 }
 
