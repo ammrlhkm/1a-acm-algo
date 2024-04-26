@@ -186,3 +186,12 @@ list_edge_t list_edge_remove_n(list_edge_t l, int n) {
   fprintf(stderr, "[ERROR]\tn is superior than list's size.\n");
   return l;
 }
+
+list_edge_t list_edge_sort(list_edge_t l) {
+  list_edge_t lsorted = list_edge_new();
+  for(edge_t e; !list_edge_is_empty(l); l = list_edge_del_first(l)) {
+    e = l->val;
+    lsorted = orderedlist_edge_add(lsorted, e);
+  }
+  return lsorted;
+}

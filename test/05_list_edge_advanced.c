@@ -216,11 +216,48 @@ void test_list_edge_random() {edge_t c; list_edge_t l1=NULL;
   fprintf(stderr, "=> Test passé avec succès\n" );
 }
 
+void test_list_edge_sort() {
+  list_edge_t l;
+  edge_t e;
+  
+  l = list_edge_new();
+  e = edge_new(3, 1, 4); l = list_edge_add_first(l, e);
+  e = edge_new(2, 3, 3); l = list_edge_add_first(l, e);
+  e = edge_new(1, 2, 5); l = list_edge_add_first(l, e);
+  e = edge_new(3, 4, 10); l = list_edge_add_first(l, e);
+  e = edge_new(1, 3, 1); l = list_edge_add_first(l, e);
+  e = edge_new(3, 3, 12); l = list_edge_add_first(l, e);
+
+  printf("----------------------------------------------\n");
+  printf("test de trier avec ordre de cout d'un arc et de l'affichage\n");
+  printf("----------------------------------------------\n");
+  printf("-----------------AVANT TRIAGE-----------------\n");
+  printf("----------------------------------------------\n");
+  printf("Liste l : ");     list_edge_print(l);
+  printf("Nombre d'arcs : %zu\n",list_edge_length(l));
+  printf("----------------------------------------------\n");
+  printf("-----------------APRES TRIAGE-----------------\n");
+  printf("----------------------------------------------\n");
+  l = list_edge_sort(l);
+  printf("Liste l : ");     list_edge_print(l);
+  printf("Nombre d'arcs : %zu\n",list_edge_length(l));
+
+  printf("----------------------------------------------\n");
+  printf("Liberation de toutes les listes\n");
+  printf("----------------------------------------------\n");
+  l=list_edge_delete(l);
+
+  fprintf(stderr, "<= Test : la liste est libérée\n");
+  assert( list_edge_is_empty(l) );
+  fprintf(stderr, "=> Test passé avec succès\n" );
+}
+
 int main() {
   test_list_edge_basic();
   test_list_edge_advanced();
   test_list_edge_ordered();
   test_list_edge_random();
+  test_list_edge_sort();
 
   fprintf(stderr, "Tests du fichier 02_list_edge.c passés avec succès\n");
 

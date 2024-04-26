@@ -65,4 +65,8 @@ list_edge_t orderedlist_edge_add(list_edge_t l, edge_t e);
 // Libère l'élement n dans la liste
 list_edge_t list_edge_remove_n(list_edge_t l, int n);
 
+// Trier les arcs de liste en respectant
+// l'ordre croissant des coût
+list_edge_t list_edge_sort(list_edge_t l);
+
 #endif
