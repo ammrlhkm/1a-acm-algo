@@ -1,0 +1,5 @@
+Ce répertoire est destiné à accueillir les fichiers résultat des tests.
+
+Nommage des fichiers : `<nom du fichier testé>.result`
+
+Veillez à ne pas commiter de fichiers de ce répertoire.

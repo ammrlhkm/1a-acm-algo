@@ -34,6 +34,8 @@ TESTS_ORACLE_REC=$(sort $(TESTS_ORACLE_REC_SRC:.c=))
 TESTS_ORACLE_SRC=$(wildcard tests_oracle/*.c)
 TESTS_ORACLE=$(sort $(TESTS_ORACLE_SRC:.c=))
 
+TESTS_RESULTS=$(wildcard ressources/results/*.result)
+
 
 HEADERS=$(call rwildcard,include,*.h)
 
@@ -127,7 +129,7 @@ tests_oracle@check : $(TESTS_ORACLE)
 	@gdb -q --return-child-result -nh -x ~/.gdbinit -x test/env.gdb --args $< $(args) '-g' '-v'
 
 clean :
-	$(RM) $(addprefix programs/,$(PROGRAMS)) $(TESTS_REC) $(TESTS_ORACLE_REC)
+	$(RM) $(addprefix programs/,$(PROGRAMS)) $(TESTS_REC) $(TESTS_ORACLE_REC) $(TESTS_RESULTS)
 	find . -name "*.o" -delete
 
 deep-clean : clean

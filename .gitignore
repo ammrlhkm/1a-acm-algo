@@ -7,4 +7,4 @@ a.out
 .DS_Store
 *~
 ._*
-ressources/resultat/*
+ressources/results/*.result
