@@ -104,8 +104,10 @@ void graph_print(graph_t g)
         vertex_print(g->data[i]);
     }
     // Print all edges
+    /*
     for (int i = 0; i < g->numOf_vertices; i++)
     {
         list_edge_print(g->data[i]->edges);
     }
+    */
 }

@@ -1,6 +1,8 @@
 #ifndef _04_READ_GRAPH_H
 #define _04_READ_GRAPH_H
 
+#include <graph.h>
+
 // Cette fonction extrait le chemin vers la racine du dépot git
 // et stocke ce chemin dans path_to_git_directory,
 // qui doit être préalablement alloué à la taille size.
@@ -14,7 +16,7 @@ void compute_git_repo_path(char * executable_path,
 // PARAMS :
 //    graph_file_name : chemin vers le fichier de graphe
 //    fp : fichier dans lequel écrire le contenu du fichier de graphe
-void read_print_graph_file(char * graph_file_name, FILE *fp);
+void read_to_file_graph_file(char * graph_file_name, FILE *fp);
 
 // Cette fonction lit un fichier de graphe et stocke son contenu
 // PARAMS :
@@ -28,7 +30,7 @@ void read_print_graph_file(char * graph_file_name, FILE *fp);
 //    edge_id_departure : tableau des identifiants des sommets de départ des arcs
 //    edge_id_arrival : tableau des identifiants des sommets d'arrivée des arcs
 //    edge_cost : tableau des coûts des arcs
-void read_graph_file( char * graph_file_name,
+void read_to_var_graph_file( char * graph_file_name,
 
                       int * nb_vertices,
                       int * nb_edges, 
@@ -41,5 +43,11 @@ void read_graph_file( char * graph_file_name,
                       int * edge_id_departure, 
                       int * edge_id_arrival, 
                       double * edge_cost);
+
+// Cette fonction lit un fichier de graphe et retourne un graphe
+// PARAMS :
+//    graph_file_name : chemin vers le fichier de graphe
+// RETURN : graphe lu
+graph_t read_graph_file(char * graph_file_name);
 
 #endif

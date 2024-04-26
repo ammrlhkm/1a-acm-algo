@@ -53,9 +53,9 @@ int vertex_is_valid(vertex_t v)
 void vertex_print(vertex_t v)
 {
     assert(v != NULL);
-    printf("le sommet: %s \n", v->name);
-    printf("longitude:%f latitude:%f\n", v->x, v->y);
-    printf("la liste des arcs ");
+    printf("Vertex : %s \n", v->name);
+    printf("Longitude: %f\tLatitude: %f\n", v->x, v->y);
+    printf("Edges list :");
     list_edge_print(v->edges);
 }
 
