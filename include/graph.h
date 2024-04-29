@@ -46,4 +46,8 @@ vertex_t graph_get_vertex(graph_t g, int i);
 // Cette fonction affiche le graphe g sur la sortie standard.
 void graph_print(graph_t g);
 
+// Cette fonction récupère l'indice de sommet ayant l'arête de cout le plus faible
+// pour le départ optimal de l'algorithme de Prim
+int graph_get_idDepart_prim(graph_t g);
+
 #endif

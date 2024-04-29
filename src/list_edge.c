@@ -34,11 +34,12 @@ size_t list_edge_length(list_edge_t l) {
 
 void list_edge_print(list_edge_t l) {
   list_edge_t p;
-  printf("( ");
+  printf("\n( ");
   p = l;
   while ( NULL != p ) {
+    printf("\t");
     edge_print(p->val);
-    printf( " " );
+    printf( "\n" );
     p = p->next;
   }
   printf(")\n");
@@ -194,4 +195,13 @@ list_edge_t list_edge_sort(list_edge_t l) {
     lsorted = orderedlist_edge_add(lsorted, e);
   }
   return lsorted;
+}
+
+int list_edge_total_cost(list_edge_t l) {
+  int totalCost = 0;
+  while(!list_edge_is_empty(l)) {
+    totalCost += l->val.cost;
+    l = l->next;
+  }
+  return totalCost;
 }

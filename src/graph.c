@@ -111,3 +111,17 @@ void graph_print(graph_t g)
     }
     */
 }
+
+int graph_get_idDepart_prim(graph_t g) {
+    assert(g!= NULL);
+    int min = __INT_MAX__, idDepart;
+    for(int v = 0; v<g->numOf_vertices; v++) {
+        for(list_edge_t le = g->data[v]->edges; !list_edge_is_empty(le); le = le->next) {
+            if(le->val.cost < min) {
+                min = le->val.cost;
+                idDepart = v;
+            }
+        }
+    }
+    return idDepart;
+}

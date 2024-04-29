@@ -71,4 +71,6 @@ list_edge_t list_edge_remove_n(list_edge_t l, int n);
 // l'ordre croissant des coût
 list_edge_t list_edge_sort(list_edge_t l);
 
+int list_edge_total_cost(list_edge_t l);
+
 #endif
