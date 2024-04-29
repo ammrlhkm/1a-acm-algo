@@ -1,7 +1,8 @@
+#ifndef _VERTEX_H
+#define _VERTEX_H
 #include "list_edge.h"
 #include <stdio.h>
 #include <stdlib.h>
-
 typedef struct
 {
     char *name;
@@ -36,3 +37,4 @@ list_edge_t find_edge_in_vertex(vertex_t v, edge_t e);
 
 // fonction qui ajoute un arc à un sommet et triedans l'ordre croissant  au même temps tous les arcs du sommet selon leurs coût
 vertex_t orderedlist_edge_add_in_vertex(vertex_t v, edge_t e);
+#endif
