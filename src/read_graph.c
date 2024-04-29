@@ -220,7 +220,7 @@ graph_t read_graph_file(char * graph_file_name) {
   FILE* f;
   graph_t g;
   vertex_t v;
-  edge_t e;
+  edge_t e1, e2;
   int nb_vertices;
   int nb_edges;
   int vertex_id;
@@ -291,8 +291,10 @@ graph_t read_graph_file(char * graph_file_name) {
     // edge_id_arrival le sommet d'arrivée
     // et edge_cost le coût de l'arc
 
-    e = edge_new(edge_id_departure, edge_id_arrival, edge_cost);
-    g->data[edge_id_departure] = add_edge_to_vertex(g->data[edge_id_departure], e);
+    e1 = edge_new(edge_id_departure, edge_id_arrival, edge_cost);
+    e2 = edge_new(edge_id_arrival, edge_id_departure, edge_cost);
+    g->data[edge_id_departure] = add_edge_to_vertex(g->data[edge_id_departure], e1);
+    g->data[edge_id_arrival] = add_edge_to_vertex(g->data[edge_id_arrival], e2);
     // g->data[edge_id_departure] = orderedlist_edge_add_in_vertex(g->data[edge_id_departure], e);
   }
 
