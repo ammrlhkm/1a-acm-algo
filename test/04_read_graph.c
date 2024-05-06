@@ -229,15 +229,15 @@ void test_read_graph_file(char * graph_file_name,
   assert( g->data[check_last_vertex_id]->y == check_last_vertex_longitude );
   fprintf(stderr, "=> Test passé avec succès\n");
 
-  // Vérification des données du premier arc
-  fprintf(stderr, "<= Test : les données du premier arc sont correctes\n");
+  // VErification des données du premier arc le moins coutant de premier sommet
+  fprintf(stderr, "<= Test : les données du premier arc le moins coutant de premier sommet sont correctes\n");
   assert( g->data[0]->edges->val.id_departure == check_first_edge_id_departure );
   assert( g->data[0]->edges->val.id_arrival == check_first_edge_id_arrival );
   assert( g->data[0]->edges->val.cost == check_first_edge_cost );
   fprintf(stderr, "=> Test passé avec succès\n");
 
-  // Vérification des données du dernier arc
-  fprintf(stderr, "<= Test : les données du dernier arc sont correctes\n");
+  // Vérification des données du premier arc le moins coutant de dernier sommet
+  fprintf(stderr, "<= Test : les données du premier arc le moins coutant de dernier sommet sont correctes\n");
   assert( g->data[check_last_edge_id_departure]->edges->val.id_departure == check_last_edge_id_departure );
   assert( g->data[check_last_edge_id_departure]->edges->val.id_arrival == check_last_edge_id_arrival );
   assert( g->data[check_last_edge_id_departure]->edges->val.cost == check_last_edge_cost );
@@ -312,13 +312,15 @@ int main(int argc, char * argv[]) {
       0.95,               // latitude du dernier sommet dans le fichier
       0.5,               // longitude du dernier sommet dans le fichier
 
-      0,      // id du premier arc dans le fichier
-      3,      // id du sommet d'arrivée du premier arc dans le fichier
-      4,      // coût du premier arc dans le fichier
+      // premier arc le moins coutant de premier sommet dans le fichier
+      0,      // id du sommet de départ
+      1,      // id du sommet d'arrivée
+      2,      // coût de l'arc
 
-      13,     // id du dernier arc dans le fichier
-      11,     // id du sommet d'arrivée du dernier arc dans le fichier
-      2       // coût du dernier arc dans le fichier
+      // premier arc le moins coutant de dernier sommet dans le fichier
+      13,     // id du sommet de départ
+      11,     // id du sommet d'arrivée
+      2       // coût de l'arc
     );
 
   fprintf(stderr, "\nTests du fichier 04_read_graph.c passés avec succès\n");

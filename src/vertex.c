@@ -79,6 +79,6 @@ list_edge_t find_edge_in_vertex(vertex_t v, edge_t e)
 vertex_t orderedlist_edge_add_in_vertex(vertex_t v, edge_t e)
 {
     assert(v != NULL);
-    orderedlist_edge_add(v->edges, e);
+    v->edges = orderedlist_edge_add(v->edges, e);
     return v;
 }
