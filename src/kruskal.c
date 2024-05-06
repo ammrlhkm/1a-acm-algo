@@ -1,28 +1,38 @@
-#include "list_edge.h"
-#include "union_find.h"
-list_edge_t kruskalACM(graphe_t g){
-    list_edge_t l=data[0]->edges;
-    list_edge_t acm=list_edge_new();
-    for(int i=1;i<g->numOf_egdes;i++){
-        l=list_edge_concat(l,data[i]->edges);
+#include "kruskal.h"
+
+list_edge_t kruskalACM(graph_t g){
+    list_edge_t l=(g->data)[0]->edges;// on intialise la liste avec les arcs du premier vertex
+
+    list_edge_t acm=list_edge_new();// initialisation du acm vide
+
+
+    for(int i=1;i<g->numOf_vertices;i++){
+        l=list_edge_concat(l,list_edge_copy((g->data)[i]->edges)); // on rassemble l'ensemble des listes dans l
     }
-    list_edge_sort(l);
-    partition_t * p=partition_creation(g->numOf_vertices);
-    list_edge_t arrete=l;
-    int a,d;
-    for (arrete=l;arrete!=NULL;arrete=arrete->next){
-        a=search_parent(arrete->val.id_arreteival,p);
-        d=search_parent(arrete->val.id_departure,p);
-        if (a!=d){
-            list_edge_add_last(acm,arrete);
-            set_fusion(a,d,p);
-        }
+
+    l=list_edge_sort(l); //on trie l'ensemble des arcs par cout croissant
+
+    partition_t * p=partition_creation(g->numOf_vertices); //initialisation du tableau parent p[i] donne accés au parent de i 
+
+    int NbrEl[g->numOf_vertices];//Nombre d'element de chaque ensemble (ie ancetre commun)
+
+    for(int i=0;i<g->numOf_vertices;i++) NbrEl[i]=1;//on initialise le cardinal de chaque ensemble à 1  
+
+    int a,d;// a=arrival , d=deprature
+
+    for (list_edge_t arrete=l;NULL!=arrete;arrete=arrete->next){
+        d=search_parent((arrete->val).id_departure,p,g->numOf_vertices);
+        a=search_parent((arrete->val).id_arrival,p,g->numOf_vertices);
+        if (a!=d){ // a et d non identique 
+            acm=list_edge_add_last(acm,arrete->val);// on ajoute la valeur de cette arc à l 'acm
+            set_fusion(d,a,p,g->numOf_vertices,NbrEl); // on fusionne les deux ensembles
+            }
     }
+    free(p);
+    free(l);
     return acm;
 
 
 
-}
-int main(){
 
 }

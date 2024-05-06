@@ -3,6 +3,7 @@
 
 #include "graph.h"
 #include "read_graph.h"
+#include "union_find.h"
 
 /*
     L’algorithme de Prim peut se voir comme la construction des chemins partant d’un point
@@ -24,6 +25,6 @@
         Atraiter : contient les sommets qui ont déjà été atteints au moins une fois par un chemin depuis depart.
         Atteint : contient les sommets qui ont été dénitivement inclus dans l’ACM.
 */
-list_edge_t krsukalACM(int id_depart, graph_t g);
+list_edge_t kruskalACM( graph_t g);
 
 #endif

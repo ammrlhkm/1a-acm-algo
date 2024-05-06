@@ -18,8 +18,8 @@ void test_prim0() {
     list_edge_print(acm);
     fprintf(stderr, "Cout total de l'ACM trouvée : %d\n", list_edge_total_cost(acm));
 
-    graph_delete(g);
-    list_edge_delete(acm);
+   /*  graph_delete(g);
+    list_edge_delete(acm); */
 }
 
 void test_prim1() {
@@ -36,8 +36,8 @@ void test_prim1() {
     list_edge_print(acm);
     fprintf(stderr, "Cout total de l'ACM trouvée : %d\n", list_edge_total_cost(acm));
     
-    graph_delete(g);
-    list_edge_delete(acm);
+ /*    graph_delete(g);
+    list_edge_delete(acm); */
 }
 
 void test_prim2() {
@@ -54,8 +54,8 @@ void test_prim2() {
     list_edge_print(acm);
     fprintf(stderr, "Cout total de l'ACM trouvée : %d\n", list_edge_total_cost(acm));
 
-    graph_delete(g);
-    list_edge_delete(acm);
+  /*   graph_delete(g);
+    list_edge_delete(acm); */
 }
 
 int main() {
