@@ -16,7 +16,7 @@ include Makefile.inc
 CFLAGS_DBG=$(CFLAGS) -gdwarf-4 -ggdb3
 CFLAGS_PERF=$(CFLAGS) -O3
 
-LDLIBS+=-lm
+LDLIBS+=-lphelmagtk -lportaudio `pkg-config --libs gtk+-3.0` -lsndfile -lm
 
 # https://stackoverflow.com/a/18258352
 rwildcard=$(foreach d,$(wildcard $(1:=/*)),$(call rwildcard,$d,$2) $(filter $(subst *,%,$2),$d))
