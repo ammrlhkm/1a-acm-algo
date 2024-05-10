@@ -13,13 +13,21 @@ int minCost(int cost[], int atraiter[], int len) {
     return idx_min;
 }
 
-int atraiter_is_vide(int atraiter[]) {
-    for(int i = 0; i<8; i++) 
+int atraiter_is_vide(int atraiter[], int len) {
+    for(int i = 0; i<len; i++) 
         if(atraiter[i]!=0) return 0;
     return 1;
 }
 
-list_edge_t primACM(int id_depart, graph_t g) {
+void print_list(int l[], int len, char *name) {
+    fprintf(stderr, "%s : [", name);
+    for(int i = 0; i<len; i++) {
+        fprintf(stderr, " %d", l[i]);
+    }
+    fprintf(stderr, " ]\n");
+}
+
+list_edge_t primACM_array(int id_depart, graph_t g) {
     int *atraiter = (int*)calloc(g->numOf_vertices, sizeof(*atraiter));
     int *atteint = (int*)calloc(g->numOf_vertices, sizeof(*atteint));
     int *cost = (int*)calloc(g->numOf_vertices, sizeof(*cost));
@@ -34,17 +42,32 @@ list_edge_t primACM(int id_depart, graph_t g) {
     cost[id_depart] = 0;
     atraiter[id_depart] = 1;
 
-    while(!atraiter_is_vide(atraiter)) {
+    while(!atraiter_is_vide(atraiter, g->numOf_vertices)) {
         u = minCost(cost, atraiter, g->numOf_vertices);
+
+        fprintf(stderr, "\n\nu = %d\n", u);
+        print_list(cost, g->numOf_vertices, "cost");
+        print_list(atraiter, g->numOf_vertices, "atraiter");
+
         atraiter[u] = 0;
         atteint[u] = 1;
-        for(list_edge_t lx = g->data[u]->edges; !list_edge_is_empty(lx); lx = lx->next) {
+        
+        // fprintf(stderr, "atraiter : [");
+        // for(int i = 0; i<g->numOf_vertices; i++) {
+        //     fprintf(stderr, " %d", cost[i]);
+        // }
+        // fprintf(stderr, "]\n");
+
+        fprintf(stderr, "\nid_arrival : [ ");
+        for(list_edge_t lx = g->data[u].edges; !list_edge_is_empty(lx); lx = lx->next) {
             if(atteint[lx->val.id_arrival]!=1 && lx->val.cost < cost[lx->val.id_arrival]) {
                 cost[lx->val.id_arrival] = lx->val.cost;
                 previous_edge[lx->val.id_arrival] = lx->val;
                 atraiter[lx->val.id_arrival] = 1;
+                fprintf(stderr, "%d ", g->data[lx->val.id_arrival].edges->val.id_departure);
             }
         }
+        fprintf(stderr, "]");
     }
 
     list_edge_t acm = list_edge_new();
@@ -55,6 +78,65 @@ list_edge_t primACM(int id_depart, graph_t g) {
     }
     
     free(atraiter);
+    free(atteint);
+    free(cost);
+    free(previous_edge);
+    return acm;
+}
+
+list_edge_t primACM_binHeap(int id_depart, graph_t g) {
+    heap_t atraiter = heap_new(g->numOf_vertices);
+    int *atteint = (int*)calloc(g->numOf_vertices, sizeof(*atteint));
+    int *cost = (int*)calloc(g->numOf_vertices, sizeof(*cost));
+    edge_t *previous_edge = (edge_t*)calloc(g->numOf_vertices, sizeof(*previous_edge));
+    int u;
+
+    vertex_t v = vertex_new("Vaaa", 0, 0);
+    edge_t e = edge_new(0, 0, 0);
+    add_edge_to_vertex(&v, e);
+
+    for (int i = 0; i < g->numOf_vertices; i++) {
+        cost[i] = __INT_MAX__;
+        previous_edge[i].cost = -1;
+    }
+
+    cost[id_depart] = 0;
+    v.edges->val = g->data[id_depart].edges->val;
+    v.edges->val.cost = 0;
+    assert(heap_add(v, &atraiter));
+
+    while(!heap_is_empty(atraiter)) {
+        u = heap_get_min(atraiter);
+
+        assert(heap_remove_min(&atraiter));
+        atteint[u] = 1;
+
+        for(list_edge_t lx = g->data[u].edges; !list_edge_is_empty(lx); lx = lx->next) {
+            if(atteint[lx->val.id_arrival]!=1 && lx->val.cost < cost[lx->val.id_arrival]) {
+                cost[lx->val.id_arrival] = lx->val.cost;
+                previous_edge[lx->val.id_arrival] = lx->val;
+
+                v.edges->val.id_departure = g->data[lx->val.id_arrival].edges->val.id_departure;
+                v.edges->val.id_arrival = g->data[lx->val.id_arrival].edges->val.id_arrival;
+                v.edges->val.cost = lx->val.cost;
+                
+                assert(heap_add(v, &atraiter));
+            }
+        }
+    }
+    v.edges = list_edge_delete(v.edges);
+    assert(list_edge_is_empty(v.edges));
+
+    list_edge_t acm = list_edge_new();
+    for(int u= 0; u<g->numOf_vertices; u++) {
+        if(previous_edge[u].cost!=-1) {
+            acm = list_edge_add_first(acm, previous_edge[u]);
+        }
+    }
+    
+    v.edges = list_edge_delete(v.edges);
+
+    heap_delete(&atraiter);
     free(atteint);
     free(cost);
     free(previous_edge);

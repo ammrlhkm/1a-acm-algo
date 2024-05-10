@@ -2,6 +2,7 @@
 #define _PRIM_H
 
 #include "graph.h"
+#include "heap_vertex.h"
 #include "read_graph.h"
 
 /*
@@ -24,6 +25,8 @@
         Atraiter : contient les sommets qui ont déjà été atteints au moins une fois par un chemin depuis depart.
         Atteint : contient les sommets qui ont été dénitivement inclus dans l’ACM.
 */
-list_edge_t primACM(int id_depart, graph_t g);
+list_edge_t primACM_array(int id_depart, graph_t g);
+
+list_edge_t primACM_binHeap(int id_depart, graph_t g);
 
 #endif

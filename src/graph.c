@@ -35,13 +35,13 @@ void graph_delete(graph_t g)
 
     for (int i = 0; i < g->numOf_vertices; i++)
     {
-        delete_vertex(g->data[i]);
+        delete_vertex(&g->data[i]);
     }
     free(g->data);
     free(g);
 }
 
-graph_t graph_add_vertex(graph_t g, vertex_t v, int id)
+graph_t graph_add_vertex(graph_t g, vertex_t *v, int id)
 {
     if (NULL == g)
     {
@@ -58,11 +58,11 @@ graph_t graph_add_vertex(graph_t g, vertex_t v, int id)
         fprintf(stderr, "graph add_vertex : error, invalid vertex number\n");
         return g;
     }
-    g->data[id] = v;
+    g->data[id] = *v;
     return g;
 }
 
-graph_t graph_add_vertex_table(graph_t g, vertex_t *v, int size)
+graph_t graph_add_vertex_table(graph_t g, vertex_t **v, int size)
 {
     if (NULL == g)
     {
@@ -76,7 +76,7 @@ graph_t graph_add_vertex_table(graph_t g, vertex_t *v, int size)
     }
     for (int i = 0; i < size; i++)
     {
-        g->data[i] = v[i];
+        g->data[i] = *v[i];
     }
     return g;
 }
@@ -86,7 +86,8 @@ vertex_t graph_get_vertex(graph_t g, int i)
     if (i < 0 || i >= g->numOf_vertices)
     {
         fprintf(stderr, "graph_get_vertex : error, invalid vertex number\n");
-        return NULL;
+        exit(0);
+        // return NULL;
     }
     return g->data[i];
 }
@@ -116,7 +117,7 @@ int graph_get_idDepart_prim(graph_t g) {
     assert(g!= NULL);
     int min = __INT_MAX__, idDepart;
     for(int v = 0; v<g->numOf_vertices; v++) {
-        for(list_edge_t le = g->data[v]->edges; !list_edge_is_empty(le); le = le->next) {
+        for(list_edge_t le = g->data[v].edges; !list_edge_is_empty(le); le = le->next) {
             if(le->val.cost < min) {
                 min = le->val.cost;
                 idDepart = v;

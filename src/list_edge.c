@@ -26,6 +26,7 @@ list_edge_t list_edge_add_first(list_edge_t l, edge_t e) {
 size_t list_edge_length(list_edge_t l) {
   size_t len = 0;
   list_edge_t p;
+  if(list_edge_is_empty(l)) return 0;
   for( p=l; NULL != p ; p = p->next ) {
     len ++;
   }
@@ -59,9 +60,10 @@ list_edge_t list_edge_next(list_edge_t l){
 
 // Precondition : list_edge non vide
 list_edge_t list_edge_del_first(list_edge_t l) {
+  if(l == NULL) return l;
   list_edge_t p;
   // Verification de la precondition "liste non vide", avec une assertion
-  assert(!list_edge_is_empty(l));
+  // assert(!list_edge_is_empty(l));
 
   p = l->next;
   free(l);
@@ -79,6 +81,7 @@ list_edge_t list_edge_find(list_edge_t l, edge_t e) {
 }
 
 list_edge_t list_edge_delete(list_edge_t l) {
+  if(list_edge_is_empty(l)) return l;
   list_edge_t p = l;
   int len = list_edge_length(l);
   for(int i = 0; i<len; i++) {

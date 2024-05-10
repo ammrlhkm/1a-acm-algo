@@ -2,42 +2,32 @@
 #include <string.h>
 
 // création d'un sommet
-vertex_t vertex_new(char *Name, double X, double Y)
-{
-    vertex_t v = NULL;
-    v = (vertex_t)malloc(sizeof(*v));
-    if (v == NULL)
-    {
-        fprintf(stderr, "vertex_new : error allocating vertex\n");
-        return NULL;
-    }
-    v->name = strdup(Name);
-    v->x = X;
-    v->y = Y;
-    v->edges = list_edge_new();
+vertex_t vertex_new(char *name, double x, double y) {
+    assert(name!=NULL);
+
+    vertex_t v;
+    v.name = name;
+    v.x = x;
+    v.y = y;
+    v.edges = list_edge_new();
     return v;
 }
 
 // vérification si le sommet est vide ou non
-int vertex_is_empty(vertex_t v)
-{
-    return list_edge_is_empty(v->edges); // un sommet est nul s'il ne posséde pas d'arc on admet cette convetion pour le moment jusquà preuve du contraire
+int vertex_is_empty(vertex_t v) {
+    return list_edge_is_empty(v.edges); // un sommet est nul s'il ne posséde pas d'arc on admet cette convetion pour le moment jusquà preuve du contraire
 }
 
 // libération du sommet
-vertex_t delete_vertex(vertex_t v)
-{
+void delete_vertex(vertex_t *v) {
+    assert(v != NULL);
     list_edge_delete(v->edges); // on libére d'abord la liste des arcs
-    free(v->name);              // on libére le nom
-    free(v);                    // on libére après le sommet
-    return NULL;
+    return;
 }
 
 // vérification de la validité du sommet
-int vertex_is_valid(vertex_t v)
-{
-    assert(v != NULL);
-    list_edge_t p = v->edges;
+int vertex_is_valid(vertex_t v) {
+    list_edge_t p = v.edges;
     while (p != NULL)
     {
         if (!edge_is_valid(p->val))
@@ -50,35 +40,48 @@ int vertex_is_valid(vertex_t v)
 }
 
 // affichage des éléments du sommet
-void vertex_print(vertex_t v)
-{
-    assert(v != NULL);
-    printf("Vertex : %s \n", v->name);
-    printf("Longitude: %f\tLatitude: %f\n", v->x, v->y);
-    printf("Edges list :");
-    list_edge_print(v->edges);
+void vertex_print(vertex_t v) {
+    // assert(v != NULL);
+    printf("Vertex : %s \n", v.name);
+    printf("Longitude: %lf\tLatitude: %lf\n", v.x, v.y);
+    if(list_edge_is_empty(v.edges)) printf("No edges\n");
+    else printf("Edges list :"); list_edge_print(v.edges);
+    return;
 }
 
 // l'ajout d'un arc à un sommet
-vertex_t add_edge_to_vertex(vertex_t v, edge_t e)
-{
+void add_edge_to_vertex(vertex_t *v, edge_t e) {
     assert(v != NULL);
-    v->edges = list_edge_add_last(v->edges, e);
-    // REVIEW: Utiliser list_edge_add_first plutôt que list_edge_add_last?
-    return v;
+    v->edges = list_edge_add_first(v->edges, e);
+    return;
+}
+
+void vertex_del_first_edge(vertex_t *v) {
+    assert(v != NULL);
+    v->edges = list_edge_del_first(v->edges);
 }
 
 // recherche d'un arc dans un sommet
-list_edge_t find_edge_in_vertex(vertex_t v, edge_t e)
-{
+list_edge_t find_edge_in_vertex(vertex_t *v, edge_t e) {
     assert(v != NULL);
     return list_edge_find(v->edges, e);
 }
 
 // trie des arcs d'un sommet après l'ajout en fin du sommet
-vertex_t orderedlist_edge_add_in_vertex(vertex_t v, edge_t e)
-{
+void orderedlist_edge_add_in_vertex(vertex_t *v, edge_t e) {
     assert(v != NULL);
     v->edges = orderedlist_edge_add(v->edges, e);
-    return v;
+    return;
+}
+
+double vertex_compare(vertex_t *v1, vertex_t *v2) {
+    return v1->edges->val.cost-v2->edges->val.cost;
+}
+
+void vertex_swap(vertex_t *v1, vertex_t *v2) {
+    vertex_t tmp;
+
+    memcpy(&tmp,v1,sizeof(tmp));
+    memcpy(v1,v2,sizeof(tmp));
+    memcpy(v2,&tmp,sizeof(tmp));
 }
