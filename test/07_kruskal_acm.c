@@ -4,7 +4,7 @@
 #include "kruskal.h"
 
 void test_kruskal0() {
-    graph_t g = read_graph_file("graphes/graphe1.txt");
+    graph_t g = read_graph_file("graphes/graphe0.txt");
     list_edge_t acm;
   
     fprintf(stderr, "## Test de l'algorithme kruskal pour graphe0.txt\n");
@@ -19,7 +19,7 @@ void test_kruskal0() {
 }
 
 void test_kruskal1() {
-    graph_t g = read_graph_file("graphes/graphe0.txt");
+    graph_t g = read_graph_file("graphes/graphe1.txt");
     list_edge_t acm;
 
     fprintf(stderr, "## Test de l'algorithme kruskal pour graphe1.txt\n");

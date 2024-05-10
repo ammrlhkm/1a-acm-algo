@@ -1,7 +1,7 @@
 #include "kruskal.h"
 
 list_edge_t kruskalACM(graph_t g){
-    list_edge_t l=(g->data)[0].edges;// on intialise la liste avec les arcs du premier vertex
+    list_edge_t l = list_edge_copy((g->data)[0].edges); // on intialise la liste avec les arcs du premier vertex
 
     list_edge_t acm=list_edge_new();// initialisation du acm vide
 
@@ -28,11 +28,10 @@ list_edge_t kruskalACM(graph_t g){
             set_fusion(d,a,p,g->numOf_vertices,NbrEl); // on fusionne les deux ensembles
             }
     }
+
+    //Libere la mémoire
     free(p);
-    free(l);
+    list_edge_delete(l);
+
     return acm;
-
-
-
-
 }

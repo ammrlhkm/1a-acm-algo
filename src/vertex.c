@@ -6,7 +6,7 @@ vertex_t vertex_new(char *name, double x, double y) {
     assert(name!=NULL);
 
     vertex_t v;
-    v.name = name;
+    v.name = strdup(name);
     v.x = x;
     v.y = y;
     v.edges = list_edge_new();
@@ -22,6 +22,7 @@ int vertex_is_empty(vertex_t v) {
 void delete_vertex(vertex_t *v) {
     assert(v != NULL);
     list_edge_delete(v->edges); // on libére d'abord la liste des arcs
+    free(v->name); // on libére le nom du sommet
     return;
 }
 
