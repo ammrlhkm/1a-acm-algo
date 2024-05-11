@@ -277,7 +277,7 @@ graph_t read_graph_file(char * graph_file_name) {
     // vertex_name contient desormais le nom du sommet, espaces eventuels inclus.
 
     v = vertex_new(vertex_name, vertex_latitude, vertex_longitude);
-    g = graph_add_vertex(g, v, vertex_id);
+    g = graph_add_vertex(g, &v, vertex_id);
   }
 
   // Lecture d'une ligne de texte "arc du graphe : départ arrivée valeur"
@@ -297,8 +297,8 @@ graph_t read_graph_file(char * graph_file_name) {
     // g->data[edge_id_departure] = add_edge_to_vertex(g->data[edge_id_departure], e1);
     // g->data[edge_id_arrival] = add_edge_to_vertex(g->data[edge_id_arrival], e2);
 
-    g->data[edge_id_departure] = orderedlist_edge_add_in_vertex(g->data[edge_id_departure], e1);
-    g->data[edge_id_arrival] = orderedlist_edge_add_in_vertex(g->data[edge_id_arrival], e2);
+    orderedlist_edge_add_in_vertex(&(g->data[edge_id_departure]), e1);
+    orderedlist_edge_add_in_vertex(&(g->data[edge_id_arrival]), e2);
   }
 
   // Ne pas oublier de fermer le fichier !

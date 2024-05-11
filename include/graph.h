@@ -1,5 +1,5 @@
-#ifndef GRAPH_H
-#define GRAPH_H
+#ifndef _GRAPH_H
+#define _GRAPH_H
 
 #include "vertex.h"
 
@@ -28,7 +28,7 @@ void graph_delete(graph_t g);
 // Si le sommet v est NULL, la fonction affiche un message d’erreur sur la sortie
 // d’erreur standard et renvoie le graphe g sans modification.
 // La fonction renvoie le graphe g avec le sommet v ajouté.
-graph_t graph_add_vertex(graph_t g, vertex_t v, int id);
+graph_t graph_add_vertex(graph_t g, vertex_t *v, int id);
 
 // Cette fonction ajoute un tableau de sommets v de taille size au graphe g.
 // Si le graphe g est NULL, la fonction affiche un message d’erreur sur la sortie
@@ -36,7 +36,7 @@ graph_t graph_add_vertex(graph_t g, vertex_t v, int id);
 // Si le tableau de sommets v est NULL, la fonction affiche un message d’erreur
 // sur la sortie d’erreur standard et renvoie le graphe g sans modification.
 // La fonction renvoie le graphe g avec les sommets v ajoutés.
-graph_t graph_add_vertex_table(graph_t g, vertex_t *v, int size);
+graph_t graph_add_vertex_table(graph_t g, vertex_t **v, int size);
 
 // Cette fonction renvoie le sommet de numéro i du graphe g.
 // Si i n’est pas un numéro de sommet valide, la fonction affiche un message

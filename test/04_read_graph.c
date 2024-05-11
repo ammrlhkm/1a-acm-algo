@@ -217,30 +217,30 @@ void test_read_graph_file(char * graph_file_name,
 
   // Vérification des données du premier sommet
   fprintf(stderr, "<= Test : les données du premier sommet sont correctes\n");
-  assert( strcmp(g->data[check_first_vertex_id]->name, check_first_vertex_name) == 0 );
-  assert( g->data[0]->x == check_first_vertex_latitude );
-  assert( g->data[0]->y == check_first_vertex_longitude );
+  assert( strcmp(g->data[check_first_vertex_id].name, check_first_vertex_name) == 0 );
+  assert( g->data[0].x == check_first_vertex_latitude );
+  assert( g->data[0].y == check_first_vertex_longitude );
   fprintf(stderr, "=> Test passé avec succès\n");
 
   // Vérification des données du dernier sommet
   fprintf(stderr, "<= Test : les données du dernier sommet sont correctes\n");
-  assert( strcmp(g->data[check_last_vertex_id]->name, check_last_vertex_name) == 0 );
-  assert( g->data[check_last_vertex_id]->x == check_last_vertex_latitude );
-  assert( g->data[check_last_vertex_id]->y == check_last_vertex_longitude );
+  assert( strcmp(g->data[check_last_vertex_id].name, check_last_vertex_name) == 0 );
+  assert( g->data[check_last_vertex_id].x == check_last_vertex_latitude );
+  assert( g->data[check_last_vertex_id].y == check_last_vertex_longitude );
   fprintf(stderr, "=> Test passé avec succès\n");
 
   // VErification des données du premier arc le moins coutant de premier sommet
   fprintf(stderr, "<= Test : les données du premier arc le moins coutant de premier sommet sont correctes\n");
-  assert( g->data[0]->edges->val.id_departure == check_first_edge_id_departure );
-  assert( g->data[0]->edges->val.id_arrival == check_first_edge_id_arrival );
-  assert( g->data[0]->edges->val.cost == check_first_edge_cost );
+  assert( g->data[0].edges->val.id_departure == check_first_edge_id_departure );
+  assert( g->data[0].edges->val.id_arrival == check_first_edge_id_arrival );
+  assert( g->data[0].edges->val.cost == check_first_edge_cost );
   fprintf(stderr, "=> Test passé avec succès\n");
 
   // Vérification des données du premier arc le moins coutant de dernier sommet
   fprintf(stderr, "<= Test : les données du premier arc le moins coutant de dernier sommet sont correctes\n");
-  assert( g->data[check_last_edge_id_departure]->edges->val.id_departure == check_last_edge_id_departure );
-  assert( g->data[check_last_edge_id_departure]->edges->val.id_arrival == check_last_edge_id_arrival );
-  assert( g->data[check_last_edge_id_departure]->edges->val.cost == check_last_edge_cost );
+  assert( g->data[check_last_edge_id_departure].edges->val.id_departure == check_last_edge_id_departure );
+  assert( g->data[check_last_edge_id_departure].edges->val.id_arrival == check_last_edge_id_arrival );
+  assert( g->data[check_last_edge_id_departure].edges->val.cost == check_last_edge_cost );
   fprintf(stderr, "=> Test passé avec succès\n");
 
   // Affichage du graphe

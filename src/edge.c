@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "edge.h"
-
 
 edge_t edge_new(int id_departure, int id_arrival, double cost) {
   edge_t e;
@@ -41,4 +41,12 @@ int edge_equal(edge_t* e1, edge_t* e2) {
 
 int edge_compare(edge_t* e1, edge_t* e2) {
   return e1->cost-e2->cost;
+}
+
+void edge_swap(edge_t* e1, edge_t* e2) {
+  edge_t tmp;
+
+  memcpy(&tmp,e1,sizeof(tmp));
+  memcpy(e1,e2,sizeof(tmp));
+  memcpy(e2,&tmp,sizeof(tmp));
 }
