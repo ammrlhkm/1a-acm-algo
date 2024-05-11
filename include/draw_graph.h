@@ -108,7 +108,7 @@ void draw_graph(GtkWindowPhelma *win, graph_t graph, double factor);
 //    id : identifiant du sommet
 //    offset_x : décalage en x
 //    offset_y : décalage en y
-void draw_vertex(GtkWindowPhelma *win, vertex_t vertex, double factor, int id, double offset_x, double offset_y);
+void draw_vertex(GtkWindowPhelma *win, vertex_t *vertex, double factor, int id, double offset_x, double offset_y);
 
 // Dessine un graphe avec un arbre couvrant minimal dans la fenêtre graphique
 // PARAMS :
@@ -152,7 +152,7 @@ void erase_graph(GtkWindowPhelma *win, graph_t graph, double factor);
 //    factor : facteur de grossissement
 //    offset_x : décalage en x
 //    offset_y : décalage en y
-void erase_vertex(GtkWindowPhelma *win, vertex_t vertex, double factor, double offset_x, double offset_y);
+void erase_vertex(GtkWindowPhelma *win, vertex_t *vertex, double factor, double offset_x, double offset_y);
 
 // Efface un arc de la fenêtre graphique
 // PARAMS :

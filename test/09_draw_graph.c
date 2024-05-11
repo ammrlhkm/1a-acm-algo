@@ -33,7 +33,7 @@ void test_draw_graph_basic(graph_t g, double factor)
     ph_gtk_display_until_escape_or_n_pressed();
 
     fprintf(stderr, "<= Test : dessin d'un graphe avec un arbre couvrant minimal\n");
-    list_edge_t acm_edges = primACM(graph_get_idDepart_prim(g), g);
+    list_edge_t acm_edges = primACM_array(graph_get_idDepart_prim(g), g);
     draw_graph_acm(win, g, factor, acm_edges, list_edge_total_cost(acm_edges),PRIM);
     fprintf(stderr, "=> Test passé avec succès\n");
 
@@ -82,7 +82,7 @@ int main(int argc, char *argv[])
     int num_edges = 0;
     for (int i = 0; i < g->numOf_vertices; i++)
     {
-        list_edge_t p = g->data[i]->edges;
+        list_edge_t p = g->data[i].edges;
         while (p != NULL)
         {
             num_edges++;

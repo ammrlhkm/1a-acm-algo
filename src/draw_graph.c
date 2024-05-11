@@ -13,21 +13,21 @@ void offset_xy(graph_t g, double *offset_x, double *offset_y, double factor)
   double max_y = 0;
   for (int i = 0; i < g->numOf_vertices; i++)
   {
-    if (g->data[i]->x < min_x)
+    if (g->data[i].x < min_x)
     {
-      min_x = g->data[i]->x;
+      min_x = g->data[i].x;
     }
-    if (g->data[i]->y < min_y)
+    if (g->data[i].y < min_y)
     {
-      min_y = g->data[i]->y;
+      min_y = g->data[i].y;
     }
-    if (g->data[i]->x > max_x)
+    if (g->data[i].x > max_x)
     {
-      max_x = g->data[i]->x;
+      max_x = g->data[i].x;
     }
-    if (g->data[i]->y > max_y)
+    if (g->data[i].y > max_y)
     {
-      max_y = g->data[i]->y;
+      max_y = g->data[i].y;
     }
   }
   // printf("min_x = %f, min_y = %f, max_x = %f, max_y = %f\n", min_x, min_y, max_x, max_y);
@@ -57,16 +57,16 @@ void draw_graph(GtkWindowPhelma *win, graph_t graph, double factor)
   for (int i = 0; i < graph->numOf_vertices; i++)
   {
     // Draw edges for the current vertex
-    list_edge_t p = graph->data[i]->edges;
+    list_edge_t p = graph->data[i].edges;
     while (p != NULL)
     {
       // Get the vertex at the other end of the edge
       vertex_t other_vertex = graph->data[p->val.id_arrival];
 
       // Draw the edge
-      // printf("Drawing edge from %s(%f, %f) to %s(%f, %f) with cost %f\n", graph->data[i]->name, graph->data[i]->x, graph->data[i]->y, other_vertex->name, other_vertex->x, other_vertex->y, p->val.cost);
-      draw_edge(win, p->val, graph->data[i]->x, graph->data[i]->y, other_vertex->x, other_vertex->y, factor, offset_x, offset_y, NONE);
-      draw_edge_text(win, p->val, graph->data[i]->x, graph->data[i]->y, other_vertex->x, other_vertex->y, factor, offset_x, offset_y);
+      // printf("Drawing edge from %s(%f, %f) to %s(%f, %f) with cost %f\n", graph->data[i]->name, graph->data[i].x, graph->data[i].y, other_vertex->name, other_vertex.x, other_vertex.y, p->val.cost);
+      draw_edge(win, p->val, graph->data[i].x, graph->data[i].y, other_vertex.x, other_vertex.y, factor, offset_x, offset_y, NONE);
+      draw_edge_text(win, p->val, graph->data[i].x, graph->data[i].y, other_vertex.x, other_vertex.y, factor, offset_x, offset_y);
 
       // Move to the next edge
       p = p->next;
@@ -76,14 +76,14 @@ void draw_graph(GtkWindowPhelma *win, graph_t graph, double factor)
   for (int i = 0; i < graph->numOf_vertices; i++)
   {
     // Draw vertices
-    draw_vertex(win, graph->data[i], factor, i, offset_x, offset_y);
+    draw_vertex(win, &graph->data[i], factor, i, offset_x, offset_y);
   }
 
   // Show the window
   ph_gtk_show_window(win);
 }
 
-void draw_vertex(GtkWindowPhelma *win, vertex_t vertex, double factor, int id, double offset_x, double offset_y)
+void draw_vertex(GtkWindowPhelma *win, vertex_t *vertex, double factor, int id, double offset_x, double offset_y)
 {
   double radius = factor * VERTEX_RADIUS;
   double size = factor * VERTEX_TEXT_SIZE;
@@ -207,14 +207,14 @@ void draw_graph_acm(GtkWindowPhelma *win, graph_t graph, double factor, list_edg
   for (int i = 0; i < graph->numOf_vertices; i++)
   {
     // Draw edges for the current vertex
-    list_edge_t p = graph->data[i]->edges;
+    list_edge_t p = graph->data[i].edges;
     while (p != NULL)
     {
       // Get the vertex at the other end of the edge
       vertex_t other_vertex = graph->data[p->val.id_arrival];
 
       // Draw the edge
-      draw_edge(win, p->val, graph->data[i]->x, graph->data[i]->y, other_vertex->x, other_vertex->y, factor, offset_x, offset_y, NONE);
+      draw_edge(win, p->val, graph->data[i].x, graph->data[i].y, other_vertex.x, other_vertex.y, factor, offset_x, offset_y, NONE);
 
       // Move to the next edge
       p = p->next;
@@ -230,9 +230,9 @@ void draw_graph_acm(GtkWindowPhelma *win, graph_t graph, double factor, list_edg
     vertex_t vertex_end = graph->data[p->val.id_arrival];
 
     // Draw the edge
-    draw_edge(win, p->val, vertex_start->x, vertex_start->y, vertex_end->x, vertex_end->y, factor, offset_x, offset_y, ACM);
-    // draw_edge_text(win, p->val, vertex_start->x, vertex_start->y, vertex_end->x, vertex_end->y, factor, offset_x, offset_y);
-    draw_edge_prim_step(win, p->val, vertex_start->x, vertex_start->y, vertex_end->x, vertex_end->y, factor, offset_x, offset_y, step);
+    draw_edge(win, p->val, vertex_start.x, vertex_start.y, vertex_end.x, vertex_end.y, factor, offset_x, offset_y, ACM);
+    draw_edge_text(win, p->val, vertex_start.x, vertex_start.y, vertex_end.x, vertex_end.y, factor, offset_x, offset_y);
+    // draw_edge_prim_step(win, p->val, vertex_start.x, vertex_start.y, vertex_end.x, vertex_end.y, factor, offset_x, offset_y, step);
 
     // Move to the next edge
     p = p->next;
@@ -242,7 +242,7 @@ void draw_graph_acm(GtkWindowPhelma *win, graph_t graph, double factor, list_edg
   for (int i = 0; i < graph->numOf_vertices; i++)
   {
     // Draw vertices
-    draw_vertex(win, graph->data[i], factor, i, offset_x, offset_y);
+    draw_vertex(win, &graph->data[i], factor, i, offset_x, offset_y);
   }
 
   // Convert the ACM cost (double) to a string
@@ -276,7 +276,7 @@ void draw_graph_acm(GtkWindowPhelma *win, graph_t graph, double factor, list_edg
   ph_gtk_show_window(win);
 }
 
-void erase_vertex(GtkWindowPhelma *win, vertex_t vertex, double factor, double offset_x, double offset_y)
+void erase_vertex(GtkWindowPhelma *win, vertex_t *vertex, double factor, double offset_x, double offset_y)
 {
   double radius = factor * VERTEX_RADIUS + ERASE_TOLERANCE;
   ph_gtk_draw_disk(win, vertex->x * factor + offset_x, vertex->y * factor + offset_y, radius, PH_WHITE);
@@ -313,17 +313,17 @@ void erase_graph(GtkWindowPhelma *win, graph_t graph, double factor)
   for (int i = 0; i < graph->numOf_vertices; i++)
   {
     // Erase vertices
-    erase_vertex(win, graph->data[i], factor, offset_x, offset_y);
+    erase_vertex(win, &graph->data[i], factor, offset_x, offset_y);
 
     // Erase edges for the current vertex
-    list_edge_t p = graph->data[i]->edges;
+    list_edge_t p = graph->data[i].edges;
     while (p != NULL)
     {
       // Get the vertex at the other end of the edge
       vertex_t other_vertex = graph->data[p->val.id_arrival];
 
       // Erase the edge
-      erase_edge(win, p->val, graph->data[i]->x, graph->data[i]->y, other_vertex->x, other_vertex->y, factor, offset_x, offset_y);
+      erase_edge(win, p->val, graph->data[i].x, graph->data[i].y, other_vertex.x, other_vertex.y, factor, offset_x, offset_y);
 
       // Move to the next edge
       p = p->next;
@@ -376,13 +376,13 @@ void max_xy(graph_t g, double *max_x, double *max_y, double factor)
   *max_y = 0;
   for (int i = 0; i < g->numOf_vertices; i++)
   {
-    if (g->data[i]->x > *max_x)
+    if (g->data[i].x > *max_x)
     {
-      *max_x = g->data[i]->x;
+      *max_x = g->data[i].x;
     }
-    if (g->data[i]->y > *max_y)
+    if (g->data[i].y > *max_y)
     {
-      *max_y = g->data[i]->y;
+      *max_y = g->data[i].y;
     }
   }
   *max_x = X_CENTER_OFFSET(*max_x * factor);
