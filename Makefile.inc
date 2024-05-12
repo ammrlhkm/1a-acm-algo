@@ -1,1 +1,2 @@
-CFLAGS+=-Wall -Wextra -Werror=implicit -Werror=uninitialized -Wno-unused-parameter -Iinclude `pkg-config --cflags gtk+-3.0`
+CFLAGS+=-Wall -Wextra -Werror=implicit -Werror=uninitialized -Wno-unused-parameter -Iinclude
+CFLAGS_IHM+=-Wall -Wextra -Werror=implicit -Werror=uninitialized -Wno-unused-parameter -Iinclude -Iihm/include `pkg-config --cflags gtk+-3.0`

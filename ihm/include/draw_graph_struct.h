@@ -54,6 +54,7 @@ typedef struct
     bool show_edge_text;
 
     // Variables pour les labels
+    GtkWidget *label_graph_name;
     GtkWidget *label_info;
     GtkWidget *label_acm_type;
     GtkWidget *label_acm_cost;

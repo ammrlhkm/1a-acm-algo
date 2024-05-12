@@ -242,7 +242,7 @@ graph_t read_graph_file(char * graph_file_name) {
   // nombre de sommets et nombre d'aretes 
   fscanf(f,"%d %d", &nb_vertices, &nb_edges);
 
-  g = graph_new(nb_vertices, nb_edges);
+  g = graph_new(nb_vertices, nb_edges, graph_file_name);
 
   // On saute la fin de la première ligne,
   // y compris le caractère de retour à la ligne '\n',

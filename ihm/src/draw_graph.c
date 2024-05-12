@@ -149,48 +149,29 @@ void draw_edge_prim_step(GtkWindowPhelma *win, edge_t edge, double x_start, doub
   // Draw step number at the start of the edge with offset of a radius of the vertex
   char step_str[10];
   sprintf(step_str, "%d", step);
-  double size = factor * EDGE_TEXT_SIZE;
+  double size = factor * EDGE_TEXT_SIZE_STEP;
   double angle = atan2(y_end - y_start, x_end - x_start);
   double radius_offset = factor * VERTEX_RADIUS;
   double x_text = x_start * factor + offset_x + radius_offset * cos(angle);
   double y_text = y_start * factor + offset_y + radius_offset * sin(angle);
-  printf("angle = %f\n", angle);
-  if (angle < M_PI/2 && angle > -M_PI/2)
+
+  if ((angle >= M_PI/2 && angle <= M_PI) || (angle <= -M_PI/2 && angle >= -M_PI)) // Text on the left side of the vertex circle
   {
-    // x_text -= factor * EDGE_TEXT_X_OFFSET_1;
-    if (angle < M_PI/2 && angle > 0)
+    x_text -= size * strlen(step_str) * EDGE_TEXT_X_OFFSET_STEP;
+    if (angle >= M_PI/2 && angle <= M_PI)
     {
-      y_text += factor * EDGE_TEXT_Y_OFFSET;
+      y_text += size;
     }
   }
-  else // if (angle > M_PI/2 || angle < -M_PI/2) // Modify the x_text to avoid the text to be drawn under the vertex circle
+  else // Text on the right side of the vertex circle
   {
-    x_text -= factor * EDGE_TEXT_X_OFFSET_1;
-    if (angle > M_PI/2 && angle < M_PI)
+    if (angle >= 0 && angle <= M_PI/2)
     {
-      y_text += factor * EDGE_TEXT_Y_OFFSET * 100;
+      y_text += size;
     }
   }
-  // double x_text = x_start * factor + offset_x + factor * VERTEX_RADIUS * cos(angle) /*- factor * EDGE_TEXT_X_OFFSET_1*/;
-  // double y_text = y_start * factor + offset_y + factor * VERTEX_RADIUS * sin(angle) /*- factor * EDGE_TEXT_Y_OFFSET*/;
-  ph_gtk_draw_text(win, x_text, y_text, step_str, size, PH_BLUE);
 
-  // // Draw step number at the start of the edge with offset of a radius of the vertex
-  // char step_str[10];
-  // sprintf(step_str, "%d", step);
-  // double size = factor * EDGE_TEXT_SIZE;
-  // double x_text = x_start * factor + offset_x - factor * VERTEX_RADIUS * cos(atan2(y_end - y_start, x_end - x_start)) - factor * EDGE_TEXT_X_OFFSET_1;
-  // double y_text = y_start * factor + offset_y - factor * VERTEX_RADIUS * sin(atan2(y_end - y_start, x_end - x_start)) - factor * EDGE_TEXT_Y_OFFSET;
-  // ph_gtk_draw_text(win, x_text, y_text, step_str, size, PH_BLUE);
-
-
-  // // Draw step number at the middle of the edge
-  // char step_str[10];
-  // sprintf(step_str, "%d", step);
-  // double size = factor * EDGE_TEXT_SIZE;
-  // double x_text = (x_start + x_end) / 2 * factor + offset_x - factor * EDGE_TEXT_X_OFFSET_1;
-  // double y_text = (y_start + y_end) / 2 * factor + offset_y - factor * EDGE_TEXT_Y_OFFSET;
-  // ph_gtk_draw_text(win, x_text, y_text, step_str, size, PH_BLUE);
+  ph_gtk_draw_text(win, x_text, y_text, step_str, size, PH_BLACK);
 }
 
 void erase_window(GtkWindowPhelma *win)
@@ -232,7 +213,7 @@ void draw_graph_acm(GtkWindowPhelma *win, graph_t graph, double factor, list_edg
     // Draw the edge
     draw_edge(win, p->val, vertex_start.x, vertex_start.y, vertex_end.x, vertex_end.y, factor, offset_x, offset_y, ACM);
     draw_edge_text(win, p->val, vertex_start.x, vertex_start.y, vertex_end.x, vertex_end.y, factor, offset_x, offset_y);
-    // draw_edge_prim_step(win, p->val, vertex_start.x, vertex_start.y, vertex_end.x, vertex_end.y, factor, offset_x, offset_y, step);
+    draw_edge_prim_step(win, p->val, vertex_start.x, vertex_start.y, vertex_end.x, vertex_end.y, factor, offset_x, offset_y, step);
 
     // Move to the next edge
     p = p->next;

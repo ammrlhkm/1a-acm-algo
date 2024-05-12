@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
 
     // Libération de la mémoire
     graph_delete(g);
-    gtk_main_quit();
+    // gtk_main_quit();
     win->window = ph_gtk_destroy_windows(win->window);
     free(win);
     ph_gtk_quit();

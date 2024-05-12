@@ -1,13 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "graph.h"
 
-graph_t graph_new(int nb_vertices, int nb_edges)
+graph_t graph_new(int nb_vertices, int nb_edges, char *name)
 {
     if (nb_vertices < 0 || nb_edges < 0)
     {
         fprintf(stderr, "graph_new : error, negative number of vertices or edges\n");
+        return NULL;
+    }
+    if (NULL == name)
+    {
+        fprintf(stderr, "graph_new : error, name is null\n");
         return NULL;
     }
     graph_t g = calloc(1, sizeof(*g));
@@ -16,6 +22,7 @@ graph_t graph_new(int nb_vertices, int nb_edges)
         fprintf(stderr, "graph_new : error allocating graph\n");
         return NULL;
     }
+    g->name = strdup(name);
     g->numOf_vertices = nb_vertices;
     g->numOf_egdes = nb_edges;
     g->data = calloc(nb_vertices, sizeof(*g->data));
@@ -32,6 +39,8 @@ void graph_delete(graph_t g)
 {
     if (NULL == g)
         return;
+    
+    free(g->name);
 
     for (int i = 0; i < g->numOf_vertices; i++)
     {

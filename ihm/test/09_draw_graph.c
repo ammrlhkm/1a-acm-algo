@@ -55,19 +55,22 @@ void test_draw_graph_basic(graph_t g, double factor)
 
 int main(int argc, char *argv[])
 {
-    char path_to_git_repository[4096];
-    char graph_file_path[4096];
+    // char path_to_git_repository[4096];
+    // char graph_file_path[4096];
 
-    // on récupère le chemin vers le fichier exécutable du test
-    // ... comme cela, on pourra lancer ce programme de
-    // n'importe quel répertoire !
-    compute_git_repo_path(argv[0], path_to_git_repository, 4096);
-    // path_to_git_repository est
-    // le chemin vers le répertoire racine du dépot git
+    // // on récupère le chemin vers le fichier exécutable du test
+    // // ... comme cela, on pourra lancer ce programme de
+    // // n'importe quel répertoire !
+    // compute_git_repo_path(argv[0], path_to_git_repository, 4096);
+    // // path_to_git_repository est
+    // // le chemin vers le répertoire racine du dépot git
 
-    // Fichier graphe2.txt
-    // Construction du chemin vers le fichier graphe2.txt
-    sprintf(graph_file_path, "%s/%s", path_to_git_repository, "graphes/graphe2.txt");
+    // // Fichier graphe2.txt
+    // // Construction du chemin vers le fichier graphe2.txt
+    // sprintf(graph_file_path, "%s/%s", path_to_git_repository, "graphes/graphe2.txt");
+
+    // Fichier graphe0.txt
+    char graph_file_path[4096] = "./graphes/graphe0.txt";
 
     // Lecture de ce fichier avec read_graph_file
     graph_t g = NULL;

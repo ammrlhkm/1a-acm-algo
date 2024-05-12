@@ -15,8 +15,10 @@ include Makefile.inc
 
 CFLAGS_DBG=$(CFLAGS) -gdwarf-4 -ggdb3
 CFLAGS_PERF=$(CFLAGS) -O3
+CFLAGS_IHM_DBG=$(CFLAGS_IHM) -gdwarf-4 -ggdb3
 
-LDLIBS+=-lphelmagtk -lportaudio `pkg-config --libs gtk+-3.0` -lsndfile -lm
+LDLIBS+=-lm
+LDLIBS_IHM+=-lphelmagtk -lportaudio `pkg-config --libs gtk+-3.0` -lsndfile -lm
 
 # https://stackoverflow.com/a/18258352
 rwildcard=$(foreach d,$(wildcard $(1:=/*)),$(call rwildcard,$d,$2) $(filter $(subst *,%,$2),$d))
@@ -26,6 +28,9 @@ TESTS_REC=$(sort $(TESTS_REC_SRC:.c=))
 
 TESTS_SRC=$(wildcard test/*.c)
 TESTS=$(sort $(TESTS_SRC:.c=))
+
+IHM_TESTS_SRC=$(wildcard ihm/test/*.c)
+IHM_TESTS=$(sort $(IHM_TESTS_SRC:.c=))
 
 
 TESTS_ORACLE_REC_SRC=$(call rwildcard,tests_oracle,*.c)
@@ -38,10 +43,14 @@ TESTS_RESULTS=$(wildcard ressources/results/*.result)
 
 
 HEADERS=$(call rwildcard,include,*.h)
+HEADERS_IHM=$(call rwildcard,ihm/include,*.h)
 
 SRC=$(call rwildcard,src,*.c)
 OBJ=$(SRC:.c=.o)
 PERF_OBJ=$(SRC:.c=.perf)
+
+SRC_IHM=$(call rwildcard,ihm/src,*.c)
+OBJ_IHM=$(SRC_IHM:.c=.o)
 
 all : $(addprefix programs/,$(PROGRAMS)) tests tests_oracle
 
@@ -51,6 +60,12 @@ programs/% : programs/%.perf $(PERF_OBJ) $(HEADERS) # Rebuild on header change, 
 %.o : %.c
 	$(CC) $(CFLAGS_DBG) -c $< -o $@
 
+ihm/test/%.o : ihm/test/%.c
+	$(CC) $(CFLAGS_IHM_DBG) -c $< -o $@
+
+ihm/src/%.o : ihm/src/%.c
+	$(CC) $(CFLAGS_IHM_DBG) -c $< -o $@
+
 %.perf : %.c
 	$(CC) $(CFLAGS_PERF) -c $< -o $@
 
@@ -58,6 +73,10 @@ tests : $(TESTS_REC)
 
 test/% : test/%.o $(OBJ) $(HEADERS)
 	$(CC) $(LDFLAGS) $(word 1, $^) $(OBJ) -o $@ $(LDLIBS)
+
+ihm/test/% : ihm/test/%.o $(OBJ_IHM) $(HEADERS_IHM) $(OBJ) $(HEADERS)
+	$(CC) $(LDFLAGS) $(word 1, $^) $(OBJ_IHM) $(OBJ) -o $@ $(LDLIBS_IHM)
+
 
 tests_oracle: $(TESTS_ORACLE_REC)
 
@@ -122,6 +141,8 @@ tests_oracle@check : $(TESTS_ORACLE)
 
 
 
+
+
 %@check : %
 	@ASAN_OPTIONS=$(ASAN_RUNTIME) UBSAN_OPTIONS=$(ASAN_CONT_ON_ERROR) ./$< $(args)
 
@@ -129,7 +150,7 @@ tests_oracle@check : $(TESTS_ORACLE)
 	@gdb -q --return-child-result -nh -x ~/.gdbinit -x test/env.gdb --args $< $(args) '-g' '-v'
 
 clean :
-	$(RM) $(addprefix programs/,$(PROGRAMS)) $(TESTS_REC) $(TESTS_ORACLE_REC) $(TESTS_RESULTS)
+	$(RM) $(addprefix programs/,$(PROGRAMS)) $(TESTS_REC) $(TESTS_ORACLE_REC) $(TESTS_RESULTS) $(IHM_TESTS)
 	find . -name "*.o" -delete
 
 deep-clean : clean

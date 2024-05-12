@@ -32,6 +32,15 @@ void test_list_edge_basic() {
 
   fprintf(stderr, "Affichage de la liste à 2 éléments : \n ");
   list_edge_print( l );
+
+  printf("----------------------------------------------\n");
+  printf("Liberation de toutes les listes\n");
+  printf("----------------------------------------------\n");
+  l=list_edge_delete(l);
+
+  fprintf(stderr, "<= Test : la liste est libérée\n");
+  assert( list_edge_is_empty(l) );
+  fprintf(stderr, "=> Test passé avec succès\n" );
 }
 
 int main() {

@@ -7,6 +7,7 @@
 // Notez qu’on propose de definir le type graph t comme un type pointeur.
 typedef struct
 {
+  char *name;         // nom du graphe
   int numOf_vertices; // nombre de sommets
   int numOf_egdes;    // nombre d’arcs
   vertex_t *data;     // tableau des sommets, alloué dynamiquement
@@ -17,7 +18,7 @@ typedef struct
 // Elle renvoie un pointeur sur le graphe créé.
 // Si le nombre de sommets ou le nombre d'arc sont négatif, la fonction
 // affiche un message d’erreur sur la sortie d’erreur standard et renvoie NULL.
-graph_t graph_new(int nb_vertices, int nb_edges);
+graph_t graph_new(int nb_vertices, int nb_edges, char *name);
 
 // Cette fonction libère la mémoire allouée pour le graphe g.
 void graph_delete(graph_t g);
