@@ -1,26 +1,92 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <graph.h>
+#include <read_graph.h>
+#include <prim.h>
+#include <kruskal.h>
 
-// Ce fichier est destiné a accueillir 
+// Ce fichier est destiné a accueillir
 // la fonction main du programme principal final acm
 
-// Dans sa version fournie, il se contente 
+// Dans sa version fournie, il se contente
 // de réécrire dans le Terminal les arguments passés au programme
 // sur la ligne de commande
 
-int main(int argc, char * argv[]) {
-  int i;
-  
-  printf("Hello world !\n");
+void print_usage(char *program_name)
+{
+  fprintf(stderr, "Usage: %s graph_file_path acm_choice -v\n", program_name);
+  fprintf(stderr, "\t=> graph_file_path\t: path to the graph file\n");
+  fprintf(stderr, "\t=> acm_choice\t\t: choice of the ACM algorithm (1=Prim, 0=Kruskal)\n");
+  fprintf(stderr, "\t=> -v\t\t\t: optional argument to display the edges\n");
+}
 
-  printf("Number of arguments passed to the program : %d\n", argc);
-  
-  printf("Arguments :\n");
-  for( i = 0 ; i < argc ; i++ ) {
-    printf("\t%s\n", argv[i]);
+int main(int argc, char *argv[])
+{
+  if (argc != 3 && argc != 4)
+  {
+    fprintf(stderr, "Error: wrong number of arguments, expected 3 or 4, got %d\n", argc);
+    print_usage(argv[0]);
+    return EXIT_FAILURE;
   }
-  
-  printf("My tailor is rich. Bye!\n");
+
+  char *graph_file_path = argv[1];
+
+  int acm_choice = atoi(argv[2]);
+  if (acm_choice != 0 && acm_choice != 1)
+  {
+    fprintf(stderr, "Error: wrong value for acm_choice, expected 0 or 1, got %d\n", acm_choice);
+    print_usage(argv[0]);
+    return EXIT_FAILURE;
+  }
+
+  int display_edges = 0;
+  if (argc == 4)
+  {
+    if (strcmp(argv[3], "-v") == 0)
+    {
+      display_edges = 1;
+    }
+    else
+    {
+      fprintf(stderr, "Error: wrong argument for display_edges option, expected -v, got %s\n", argv[3]);
+      print_usage(argv[0]);
+      return EXIT_FAILURE;
+    }
+  }
+
+  fprintf(stderr, "graph file path = %s\n", graph_file_path);
+
+  if (acm_choice == 0)
+    fprintf(stderr, "ACM = Kruskal\n");
+  else
+    fprintf(stderr, "ACM = Prim\n");
+
+  if (display_edges)
+    fprintf(stderr, "display edges = true\n");
+  else
+    fprintf(stderr, "display edges = false\n");
+
+  graph_t g = read_graph_file(graph_file_path);
+  if (NULL == g)
+  {
+    fprintf(stderr, "Error while reading the file %s\n", graph_file_path);
+    return EXIT_FAILURE;
+  }
+
+  list_edge_t acm_edges;
+  if (acm_choice == 0)
+    acm_edges = kruskalACM(g);
+  else
+    acm_edges = primACM_array(graph_get_idDepart_prim(g), g);
+
+  if (display_edges)
+    list_edge_print(acm_edges);
+
+  fprintf(stderr, "Total cost of the ACM found: %d\n", list_edge_total_cost(acm_edges));
+
+  graph_delete(g);
+  list_edge_delete(acm_edges);
 
   return EXIT_SUCCESS;
 }
