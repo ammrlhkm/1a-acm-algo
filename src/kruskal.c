@@ -24,7 +24,7 @@ list_edge_t kruskalACM(graph_t g){
         d=search_parent((arrete->val).id_departure,p,g->numOf_vertices);
         a=search_parent((arrete->val).id_arrival,p,g->numOf_vertices);
         if (a!=d){ // a et d non identique 
-            acm=list_edge_add_last(acm,arrete->val);// on ajoute la valeur de cette arc à l 'acm
+            acm=list_edge_add_first(acm,arrete->val);// on ajoute la valeur de cette arc à l 'acm
             set_fusion(d,a,p,g->numOf_vertices,NbrEl); // on fusionne les deux ensembles
             }
     }

@@ -45,38 +45,38 @@ list_edge_t primACM_array(int id_depart, graph_t g) {
     while(!atraiter_is_vide(atraiter, g->numOf_vertices)) {
         u = minCost(cost, atraiter, g->numOf_vertices);
 
-        // fprintf(stderr, "\n\nu = %d\n", u);
-        // print_list(cost, g->numOf_vertices, "cost");
-        // print_list(atraiter, g->numOf_vertices, "atraiter");
-
         atraiter[u] = 0;
         atteint[u] = 1;
-        
-        // fprintf(stderr, "atraiter : [");
-        // for(int i = 0; i<g->numOf_vertices; i++) {
-        //     fprintf(stderr, " %d", cost[i]);
-        // }
-        // fprintf(stderr, "]\n");
 
-        // fprintf(stderr, "\nid_arrival : [ ");
         for(list_edge_t lx = g->data[u].edges; !list_edge_is_empty(lx); lx = lx->next) {
             if(atteint[lx->val.id_arrival]!=1 && lx->val.cost < cost[lx->val.id_arrival]) {
                 cost[lx->val.id_arrival] = lx->val.cost;
                 previous_edge[lx->val.id_arrival] = lx->val;
                 atraiter[lx->val.id_arrival] = 1;
-                // fprintf(stderr, "%d ", g->data[lx->val.id_arrival].edges->val.id_departure);
             }
         }
-        // fprintf(stderr, "]");
     }
 
     list_edge_t acm = list_edge_new();
+
+    // vérifier ACM
+    fprintf(stderr, "\nVérification d'existence d'ACM : ");
+    for(int i=0; i<g->numOf_vertices; i++) {
+        if(i==id_depart) continue;
+        if(cost[i]==INT_MAX || previous_edge[i].cost==-1) {
+            fprintf(stderr, "ACM n'existe pas\n");
+            return acm;
+        } 
+    }
+    fprintf(stderr, "ACM existe\n");
+
+    // si ACM existe, on ajoute les sommets dans acm
     for(int u= 0; u<g->numOf_vertices; u++) {
         if(previous_edge[u].cost!=-1) {
             acm = list_edge_add_first(acm, previous_edge[u]);
         }
     }
-    
+
     free(atraiter);
     free(atteint);
     free(cost);
@@ -128,14 +128,25 @@ list_edge_t primACM_binHeap(int id_depart, graph_t g) {
     assert(list_edge_is_empty(v.edges));
 
     list_edge_t acm = list_edge_new();
+            
+    // vérifier ACM
+    fprintf(stderr, "\nVérification d'existence d'ACM : ");
+    for(int i=0; i<g->numOf_vertices; i++) {
+        if(i==id_depart) continue;
+        if(cost[i]==INT_MAX || previous_edge[i].cost==-1) {
+            fprintf(stderr, "ACM n'existe pas\n");
+        } 
+    }
+    fprintf(stderr, "ACM existe\n");
+    
+    // si ACM existe, on ajoute les sommets dans acm
     for(int u= 0; u<g->numOf_vertices; u++) {
         if(previous_edge[u].cost!=-1) {
             acm = list_edge_add_first(acm, previous_edge[u]);
         }
     }
-    
-    v.edges = list_edge_delete(v.edges);
 
+    v.edges = list_edge_delete(v.edges);
     heap_delete(&atraiter);
     delete_vertex(&v);
     free(atteint);

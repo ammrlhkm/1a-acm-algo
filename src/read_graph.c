@@ -294,11 +294,11 @@ graph_t read_graph_file(char * graph_file_name) {
     e1 = edge_new(edge_id_departure, edge_id_arrival, edge_cost);
     e2 = edge_new(edge_id_arrival, edge_id_departure, edge_cost);
 
-    // g->data[edge_id_departure] = add_edge_to_vertex(g->data[edge_id_departure], e1);
-    // g->data[edge_id_arrival] = add_edge_to_vertex(g->data[edge_id_arrival], e2);
+    add_edge_to_vertex(&g->data[edge_id_departure], e1);
+    add_edge_to_vertex(&g->data[edge_id_arrival], e2);
 
-    orderedlist_edge_add_in_vertex(&(g->data[edge_id_departure]), e1);
-    orderedlist_edge_add_in_vertex(&(g->data[edge_id_arrival]), e2);
+    // orderedlist_edge_add_in_vertex(&(g->data[edge_id_departure]), e1);
+    // orderedlist_edge_add_in_vertex(&(g->data[edge_id_arrival]), e2);
   }
 
   // Ne pas oublier de fermer le fichier !

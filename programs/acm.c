@@ -78,7 +78,7 @@ int main(int argc, char *argv[])
   if (acm_choice == 0)
     acm_edges = kruskalACM(g);
   else
-    acm_edges = primACM_array(graph_get_idDepart_prim(g), g);
+    acm_edges = primACM_binHeap(graph_get_idDepart_prim(g), g);
 
   if (display_edges)
     list_edge_print(acm_edges);
