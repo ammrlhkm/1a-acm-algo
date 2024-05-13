@@ -20,7 +20,7 @@ partition_t * partition_creation(int n){
     } */
     if (p[n]==n) return n;
     p[n]=search_parent(p[n],p,len);
-    return p[n];
+    return search_parent(p[n],p,len);
      }
 //la fusion de deux ensembles dont les représentants sont respectivement les éléments i et j
 // fusionner revient à remplacer le parent de tous les éléments dont le représentant est j par i
