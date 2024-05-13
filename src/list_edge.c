@@ -157,7 +157,7 @@ list_edge_t orderedlist_edge_add(list_edge_t l, edge_t e) {
       }
       p = p->next;
     }
-    list_edge_add_last(l, e);
+    l=list_edge_add_last(l, e);
   }
   return l;
 }
@@ -207,4 +207,62 @@ int list_edge_total_cost(list_edge_t l) {
     l = l->next;
   }
   return totalCost;
+}
+list_edge_t get_middle(list_edge_t l){
+  if(l==NULL || l->next==NULL) return l;
+  list_edge_t middle=l;
+  list_edge_t end=l->next;
+  while(end!=NULL && end->next!=NULL){
+    middle=end;
+    end=end->next->next;
+  }
+  return middle;
+}
+list_edge_t merge(list_edge_t l1,list_edge_t l2){
+  if (l1==NULL) return l2;
+  if (l2==NULL) return l1;
+  list_edge_t res=NULL;
+  list_edge_t last=NULL;
+  while( l1!=NULL && l2!=NULL){
+   if (l1->val.cost<l2->val.cost){
+      if (res==NULL){
+        res=l1;
+        last=l1;
+      }
+      else{
+        last->next=l1;
+        last=last->next;
+      }
+  l1=l1->next;
+  }
+  else{
+    if (res==NULL){
+      res=l2;
+      last=l2;
+    }
+    else{
+      last->next=l2;
+      last=last->next;
+    }
+    l2=l2->next;
+  }
+  
+  }
+  if(l1!=NULL) {
+    last->next=l1;
+  }
+  else {
+    last->next=l2;
+  }
+  return res;
+}
+list_edge_t merge_sort(list_edge_t l){
+  if(l==NULL|| l->next==NULL) return l;
+  list_edge_t middle=get_middle(l);
+  list_edge_t nexttomiddle=middle->next;
+  middle->next=NULL;
+  list_edge_t left=merge_sort(l);
+  list_edge_t right=merge_sort(nexttomiddle);
+
+  return merge(left,right);
 }

@@ -1,0 +1,28 @@
+{
+   name
+   Memcheck:Leak
+   ...
+   obj:/usr/lib64/libportaudio.so*
+   ...
+}
+{
+   name
+   Memcheck:Leak
+   ...
+   obj:/usr/lib64/libgtk-3.so*
+   ...
+}
+{
+   name
+   Memcheck:Leak
+   ...
+   obj:/usr/lib64/libgobject-2.0.so*
+   ...
+}
+{
+   name
+   Memcheck:Leak
+   ...
+   obj:/usr/lib64/libgdk-3.so*
+   ...
+}

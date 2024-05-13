@@ -72,5 +72,8 @@ list_edge_t list_edge_remove_n(list_edge_t l, int n);
 list_edge_t list_edge_sort(list_edge_t l);
 
 int list_edge_total_cost(list_edge_t l);
+list_edge_t get_middle(list_edge_t l);
+list_edge_t merge(list_edge_t l1,list_edge_t l2);
+list_edge_t merge_sort(list_edge_t l);
 
 #endif

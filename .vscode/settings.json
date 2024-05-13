@@ -11,7 +11,8 @@
 		"graph.h": "c",
 		"vertex.h": "c",
 		"assert.h": "c",
-		"kruskal.h": "c"
+		"kruskal.h": "c",
+		"union_find.h": "c"
 	}
 }
 
