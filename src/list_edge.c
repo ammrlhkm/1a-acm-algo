@@ -200,8 +200,8 @@ list_edge_t list_edge_sort(list_edge_t l) {
   return lsorted;
 }
 
-int list_edge_total_cost(list_edge_t l) {
-  int totalCost = 0;
+double list_edge_total_cost(list_edge_t l) {
+  double totalCost = 0;
   while(!list_edge_is_empty(l)) {
     totalCost += l->val.cost;
     l = l->next;

@@ -12,7 +12,7 @@ void test_kruskal0() {
     acm = kruskalACM(g);
     fprintf(stderr, "Liste des arcs construisant l'ACM:\n");
     list_edge_print(acm);
-    fprintf(stderr, "Cout total de l'ACM trouvée : %d\n", list_edge_total_cost(acm));
+    fprintf(stderr, "Cout total de l'ACM trouvée : %.3lf\n", list_edge_total_cost(acm));
 
     graph_delete(g);
     list_edge_delete(acm);
@@ -27,7 +27,7 @@ void test_kruskal1() {
     acm = kruskalACM(g);
     fprintf(stderr, "Liste des arcs construisant l'ACM:\n");
     list_edge_print(acm);
-    fprintf(stderr, "Cout total de l'ACM trouvée : %d\n", list_edge_total_cost(acm));
+    fprintf(stderr, "Cout total de l'ACM trouvée : %.3lf\n", list_edge_total_cost(acm));
     
     graph_delete(g);
     list_edge_delete(acm); 
@@ -42,7 +42,7 @@ void test_kruskal2() {
     acm = kruskalACM(g);
     fprintf(stderr, "Liste des arcs construisant l'ACM:\n");
     list_edge_print(acm);
-    fprintf(stderr, "Cout total de l'ACM trouvée : %d\n", list_edge_total_cost(acm));
+    fprintf(stderr, "Cout total de l'ACM trouvée : %.3lf\n", list_edge_total_cost(acm));
 
     graph_delete(g);
     list_edge_delete(acm);

@@ -85,7 +85,7 @@ list_edge_t primACM_array(int id_depart, graph_t g) {
 }
 
 list_edge_t primACM_binHeap(int id_depart, graph_t g) {
-    heap_t atraiter = heap_new(g->numOf_vertices);
+    heap_t atraiter = heap_new(g->numOf_egdes);
     int *atteint = (int*)calloc(g->numOf_vertices, sizeof(*atteint));
     int *cost = (int*)calloc(g->numOf_vertices, sizeof(*cost));
     edge_t *previous_edge = (edge_t*)calloc(g->numOf_vertices, sizeof(*previous_edge));

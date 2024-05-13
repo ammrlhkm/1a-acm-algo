@@ -6,7 +6,7 @@
 
 graph_t graph_new(int nb_vertices, int nb_edges, char *name)
 {
-    if (nb_vertices < 0 || nb_edges < 0)
+    if (nb_vertices <= 0 || nb_edges <= 0)
     {
         fprintf(stderr, "graph_new : error, negative number of vertices or edges\n");
         return NULL;

@@ -83,7 +83,7 @@ int main(int argc, char *argv[])
   if (display_edges)
     list_edge_print(acm_edges);
 
-  fprintf(stderr, "Total cost of the ACM found: %d\n", list_edge_total_cost(acm_edges));
+  fprintf(stderr, "Total cost of the ACM found: %.3lf\n", list_edge_total_cost(acm_edges));
 
   graph_delete(g);
   list_edge_delete(acm_edges);

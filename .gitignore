@@ -7,4 +7,7 @@ a.out
 .DS_Store
 *~
 ._*
-ressources/results/*.result
+*.pdf
+.vscode/*
+ressources/results/*
+graphes/*

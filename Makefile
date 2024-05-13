@@ -1,4 +1,4 @@
-PROGRAMS=gen_graph_file acm
+PROGRAMS=gen_graph_file acm temps_acm
 
 # Un/comment the following two lines to use/disable sanitizers (UBSan, LSan & ASan):
 #CFLAGS=-fno-omit-frame-pointer -fno-common -fsanitize=undefined,leak,address -fsanitize-recover=all
