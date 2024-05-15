@@ -57,18 +57,22 @@ list_edge_t primACM_array(int id_depart, graph_t g) {
         }
     }
 
+    free(atraiter);
+    free(atteint);
+
     list_edge_t acm = list_edge_new();
 
     // vérifier ACM
-    fprintf(stderr, "\nVérification d'existence d'ACM : ");
+    // fprintf(stderr, "\nVérification d'existence d'ACM : ");
     for(int i=0; i<g->numOf_vertices; i++) {
         if(i==id_depart) continue;
         if(cost[i]==INT_MAX || previous_edge[i].cost==-1) {
-            fprintf(stderr, "ACM n'existe pas\n");
+            free(cost);
+            free(previous_edge);
             return acm;
         } 
     }
-    fprintf(stderr, "ACM existe\n");
+    // fprintf(stderr, "ACM existe\n");
 
     // si ACM existe, on ajoute les sommets dans acm
     for(int u= 0; u<g->numOf_vertices; u++) {
@@ -77,8 +81,6 @@ list_edge_t primACM_array(int id_depart, graph_t g) {
         }
     }
 
-    free(atraiter);
-    free(atteint);
     free(cost);
     free(previous_edge);
     return acm;
@@ -124,20 +126,27 @@ list_edge_t primACM_binHeap(int id_depart, graph_t g) {
             }
         }
     }
+    
     v.edges = list_edge_delete(v.edges);
     assert(list_edge_is_empty(v.edges));
+    heap_delete(&atraiter);
+    delete_vertex(&v);
+    free(atteint);
 
     list_edge_t acm = list_edge_new();
             
     // vérifier ACM
-    fprintf(stderr, "\nVérification d'existence d'ACM : ");
+    // fprintf(stderr, "\nVérification d'existence d'ACM : ");
     for(int i=0; i<g->numOf_vertices; i++) {
         if(i==id_depart) continue;
-        if(cost[i]==INT_MAX || previous_edge[i].cost==-1) {
-            fprintf(stderr, "ACM n'existe pas\n");
+        if(cost[i]==INT_MAX || previous_edge[i].cost==-1) { // si ACM n'existe pas
+            free(cost);
+            free(previous_edge);
+            return acm;
+            // fprintf(stderr, "ACM n'existe pas\n");
         } 
     }
-    fprintf(stderr, "ACM existe\n");
+    // fprintf(stderr, "ACM existe\n");
     
     // si ACM existe, on ajoute les sommets dans acm
     for(int u= 0; u<g->numOf_vertices; u++) {
@@ -146,10 +155,6 @@ list_edge_t primACM_binHeap(int id_depart, graph_t g) {
         }
     }
 
-    v.edges = list_edge_delete(v.edges);
-    heap_delete(&atraiter);
-    delete_vertex(&v);
-    free(atteint);
     free(cost);
     free(previous_edge);
     return acm;

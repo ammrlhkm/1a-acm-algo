@@ -10,19 +10,31 @@
 
 int main(int argc, char *argv[])
 {
+    if (argc != 2)
+    {
+        fprintf(stderr, "Usage: %s graph_file_path\n", argv[0]);
+        return EXIT_FAILURE;
+    }
+
+    char *graph_file_path = argv[1];
+
     GtkWindowGraph win;
     graph_t g;
 
     fprintf(stderr, "## Test des fonctions basiques du module draw_graph\n");
 
     fprintf(stderr, "<= Test : initialisation de la fenêtre graphique\n");
-    g = read_graph_file("graphes/graphe1.txt");
+    g = read_graph_file(graph_file_path);
     assert(NULL != g);
-    win = ihm_build(g, FACTOR);
+    // win = ihm_build(g, FACTOR);
+    win = ihm_build(g);
     assert(NULL != win);
     fprintf(stderr, "=> Test passé avec succès\n");
 
-    gtk_main();
+    fprintf(stderr, "Appuyez sur la touche 'n' pour continuer\n");
+    ph_gtk_display_until_escape_or_n_pressed();
+
+    // gtk_main();
 
     // fprintf(stderr, "<= Test : dessin d'un graphe\n");
     // draw_graph(win);

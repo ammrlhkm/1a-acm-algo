@@ -5,6 +5,7 @@
 #include <phgtk.h>
 #include <read_graph.h>
 #include <prim.h>
+#include <kruskal.h>
 
 #define FACTOR 700
 
@@ -35,6 +36,8 @@ void test_draw_graph_basic(graph_t g, double factor)
     fprintf(stderr, "<= Test : dessin d'un graphe avec un arbre couvrant minimal\n");
     list_edge_t acm_edges = primACM_array(graph_get_idDepart_prim(g), g);
     draw_graph_acm(win, g, factor, acm_edges, list_edge_total_cost(acm_edges),PRIM);
+    // list_edge_t acm_edges = kruskalACM(g);
+    // draw_graph_acm(win, g, factor, acm_edges, list_edge_total_cost(acm_edges), KRUSKAL);
     fprintf(stderr, "=> Test passé avec succès\n");
 
     fprintf(stderr, "Appuyez sur la touche 'n' pour continuer\n");
@@ -50,6 +53,7 @@ void test_draw_graph_basic(graph_t g, double factor)
     fprintf(stderr, "<= Test : Fermeture de la fenêtre graphique\n");
     win = ph_gtk_destroy_windows(win);
     ph_gtk_quit();
+    list_edge_delete(acm_edges);
     fprintf(stderr, "=> Test passé avec succès\n");
 }
 
@@ -70,7 +74,7 @@ int main(int argc, char *argv[])
     // sprintf(graph_file_path, "%s/%s", path_to_git_repository, "graphes/graphe2.txt");
 
     // Fichier graphe0.txt
-    char graph_file_path[4096] = "./graphes/graphe0.txt";
+    char graph_file_path[4096] = "graphes/graphe2.txt";
 
     // Lecture de ce fichier avec read_graph_file
     graph_t g = NULL;

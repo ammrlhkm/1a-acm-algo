@@ -33,6 +33,7 @@ void offset_xy(graph_t g, double *offset_x, double *offset_y, double factor)
   // printf("min_x = %f, min_y = %f, max_x = %f, max_y = %f\n", min_x, min_y, max_x, max_y);
   *offset_x = X_CENTER_OFFSET((min_x + max_x) * factor);
   *offset_y = Y_CENTER_OFFSET((min_y + max_y) * factor);
+  fprintf(stderr, "offset_x = %f, offset_y = %f\n", *offset_x, *offset_y);
 }
 
 GtkWindowPhelma *graph_ihm_build(graph_t g)
@@ -47,9 +48,33 @@ GtkWindowPhelma *graph_ihm_build(graph_t g)
   return win;
 }
 
+void calculate_factors(graph_t g, double *factor)
+{
+  double max_x = 0;
+  double max_y = 0;
+  for (int i = 0; i < g->numOf_vertices; i++)
+  {
+    if (g->data[i].x > max_x)
+    {
+      max_x = g->data[i].x;
+    }
+    if (g->data[i].y > max_y)
+    {
+      max_y = g->data[i].y;
+    }
+  }
+  *factor = (DIMX - 10) / max_x;
+  if ((DIMY - 10) / max_y < *factor)
+  {
+    *factor = (DIMY - 10) / max_y;
+  }
+  fprintf(stderr, "factor = %f\n", *factor);
+}
+
 void draw_graph(GtkWindowPhelma *win, graph_t graph, double factor)
 {
   double offset_x, offset_y;
+  calculate_factors(graph, &factor);
   offset_xy(graph, &offset_x, &offset_y, factor);
   // printf("offset_x = %f, offset_y = %f\n", offset_x, offset_y);
 
@@ -289,6 +314,7 @@ void erase_edge(GtkWindowPhelma *win, edge_t edge, double x_start, double y_star
 void erase_graph(GtkWindowPhelma *win, graph_t graph, double factor)
 {
   double offset_x, offset_y;
+  calculate_factors(graph, &factor);
   offset_xy(graph, &offset_x, &offset_y, factor);
   // Erase vertices and edges
   for (int i = 0; i < graph->numOf_vertices; i++)

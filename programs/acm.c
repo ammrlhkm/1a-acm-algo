@@ -5,6 +5,7 @@
 #include <read_graph.h>
 #include <prim.h>
 #include <kruskal.h>
+#include <time.h>
 
 // Ce fichier est destiné a accueillir
 // la fonction main du programme principal final acm
@@ -55,7 +56,7 @@ int main(int argc, char *argv[])
     }
   }
 
-  fprintf(stderr, "graph file path = %s\n", graph_file_path);
+  fprintf(stderr, "graph = %s\n", graph_file_path);
 
   if (acm_choice == 0)
     fprintf(stderr, "ACM = Kruskal\n");
@@ -63,9 +64,9 @@ int main(int argc, char *argv[])
     fprintf(stderr, "ACM = Prim\n");
 
   if (display_edges)
-    fprintf(stderr, "display edges = true\n");
+    fprintf(stderr, "display edges = true\n\n");
   else
-    fprintf(stderr, "display edges = false\n");
+    fprintf(stderr, "display edges = false\n\n");
 
   graph_t g = read_graph_file(graph_file_path);
   if (NULL == g)
@@ -75,15 +76,34 @@ int main(int argc, char *argv[])
   }
 
   list_edge_t acm_edges;
+  int cl;
+
+  cl = clock();
   if (acm_choice == 0)
     acm_edges = kruskalACM(g);
   else
     acm_edges = primACM_binHeap(graph_get_idDepart_prim(g), g);
 
+  cl = clock() - cl;
+
   if (display_edges)
     list_edge_print(acm_edges);
+  
+  double cost = list_edge_total_cost(acm_edges);
+  if (cost < 0)
+  {
+    fprintf(stderr, "Error : Cost exceeded double limit\n");
+    return EXIT_FAILURE;
+  }
+  else if (cost == 0)
+  {
+    fprintf(stderr, "No ACM for this graph\n");
+  }
+  else
+    fprintf(stderr, "Total cost of the ACM found: %.3lf\n", cost);
 
-  fprintf(stderr, "Total cost of the ACM found: %.3lf\n", list_edge_total_cost(acm_edges));
+  fprintf(stderr, "Time taken to find the ACM: %lf seconds\n", (double)cl / CLOCKS_PER_SEC);
+
 
   graph_delete(g);
   list_edge_delete(acm_edges);

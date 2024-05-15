@@ -1,4 +1,5 @@
 PROGRAMS=gen_graph_file acm temps_acm
+IHM_PROGRAMS=acm_draw
 
 # Un/comment the following two lines to use/disable sanitizers (UBSan, LSan & ASan):
 #CFLAGS=-fno-omit-frame-pointer -fno-common -fsanitize=undefined,leak,address -fsanitize-recover=all
@@ -66,6 +67,9 @@ ihm/test/%.o : ihm/test/%.c
 ihm/src/%.o : ihm/src/%.c
 	$(CC) $(CFLAGS_IHM_DBG) -c $< -o $@
 
+ihm/programs/%.o : ihm/programs/%.c
+	$(CC) $(CFLAGS_IHM_DBG) -c $< -o $@
+
 %.perf : %.c
 	$(CC) $(CFLAGS_PERF) -c $< -o $@
 
@@ -75,6 +79,9 @@ test/% : test/%.o $(OBJ) $(HEADERS)
 	$(CC) $(LDFLAGS) $(word 1, $^) $(OBJ) -o $@ $(LDLIBS)
 
 ihm/test/% : ihm/test/%.o $(OBJ_IHM) $(HEADERS_IHM) $(OBJ) $(HEADERS)
+	$(CC) $(LDFLAGS) $(word 1, $^) $(OBJ_IHM) $(OBJ) -o $@ $(LDLIBS_IHM)
+
+ihm/programs/% : ihm/programs/%.o $(OBJ_IHM) $(HEADERS_IHM) $(OBJ) $(HEADERS)
 	$(CC) $(LDFLAGS) $(word 1, $^) $(OBJ_IHM) $(OBJ) -o $@ $(LDLIBS_IHM)
 
 
@@ -150,7 +157,7 @@ tests_oracle@check : $(TESTS_ORACLE)
 	@gdb -q --return-child-result -nh -x ~/.gdbinit -x test/env.gdb --args $< $(args) '-g' '-v'
 
 clean :
-	$(RM) $(addprefix programs/,$(PROGRAMS)) $(TESTS_REC) $(TESTS_ORACLE_REC) $(TESTS_RESULTS) $(IHM_TESTS)
+	$(RM) $(addprefix programs/,$(PROGRAMS)) $(TESTS_REC) $(TESTS_ORACLE_REC) $(TESTS_RESULTS) $(IHM_TESTS) $(addprefix ihm/programs/,$(IHM_PROGRAMS))
 	find . -name "*.o" -delete
 
 deep-clean : clean

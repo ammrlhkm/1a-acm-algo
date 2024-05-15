@@ -312,12 +312,12 @@ int main(int argc, char * argv[]) {
       0.95,               // latitude du dernier sommet dans le fichier
       0.5,               // longitude du dernier sommet dans le fichier
 
-      // premier arc le moins coutant de premier sommet dans le fichier
+      // dernier arc ajouté pour le premier sommet dans le fichier (non orienté et non trié)
       0,      // id du sommet de départ
-      1,      // id du sommet d'arrivée
-      2,      // coût de l'arc
+      2,      // id du sommet d'arrivée
+      3,      // coût de l'arc
 
-      // premier arc le moins coutant de dernier sommet dans le fichier
+      // dernier arc ajouté pour le dernier sommet dans le fichier (non orienté et non trié)
       13,     // id du sommet de départ
       11,     // id du sommet d'arrivée
       2       // coût de l'arc
