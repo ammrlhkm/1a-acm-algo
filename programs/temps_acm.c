@@ -56,13 +56,13 @@ int main( int argc, char *argv[] )
     f_data = fopen("ressources/results/temps_calcul.dat", "w");
     if (NULL == f_data)
     {
-        fprintf(stderr, "Erreur ouverture fichier\n");
+        fprintf(stderr, "Erreur ouverture fichier pour tracer les courbes de comparaison\n");
         return 1;
     }
     f_output = fopen("ressources/results/temps_calcul_output.result", "w");
     if (NULL == f_output)
     {
-        fprintf(stderr, "Erreur ouverture fichier\n");
+        fprintf(stderr, "Erreur ouverture fichier pour l'affichage des resultats\n");
         return 1;
     }
 
@@ -77,29 +77,32 @@ int main( int argc, char *argv[] )
         /* Deuxieme boucle pour faire la moyenne de NB_TEST */
         for (j = 0; j < NB_TEST; j++)
         {
+            //Verifier si le fichier existe, s'il n'existe pas, on demande a l'utilisateur de le creer avec make
+            if (access("programs/gen_graph_file", F_OK) == -1)
+            {
+                fprintf(stderr, "ERROR : Le fichier gen_graph_file n'existe pas, veuillez le creer avec la commande :\n\tmake programs/gen_graph_file\n");
+                return 1;
+            }    
             char cmd[100];
             sprintf(cmd, "./programs/gen_graph_file 0 10000 %d 3 graphes/graphe_temps.txt", k);
             system(cmd);
             g1[j] = read_graph_file("graphes/graphe_temps.txt");
-            // g2[j] = graph_copy(g1[j]);
 
             avant = clock();
-            // primACM_array(graph_get_idDepart_prim(g1[j]), g1[j]);
-            res_prim = list_edge_total_cost(primACM_binHeap(graph_get_idDepart_prim(g1[j]), g1[j]));
+            list_edge_t list_cost = primACM_binHeap(graph_get_idDepart_prim(g1[j]), g1[j]);
+            res_prim = list_edge_total_cost(list_cost);
             apres = clock();
             temps1 += (double)(apres - avant) / CLOCKS_PER_SEC;
+            list_cost = list_edge_delete(list_cost);
 
             avant = clock();
-            // kruskal(g2[j]);
-            // kruskalACM(g1[j]);
-            // res_kruskal = list_edge_total_cost(kruskalACM(g1[j]));
-            res_kruskal = 0;
+            list_cost = kruskalACM(g1[j]);
+            res_kruskal = list_edge_total_cost(list_cost);
             apres = clock();
-            // temps2 += (double)(apres - avant) / CLOCKS_PER_SEC;
-            temps2 = 0;
+            temps2 += (double)(apres - avant) / CLOCKS_PER_SEC;
+            list_cost = list_edge_delete(list_cost);
 
             graph_delete(g1[j]);
-            // graph_delete(g2[j]);
 
             remove("graphes/graphe_temps.txt");
 
@@ -110,7 +113,7 @@ int main( int argc, char *argv[] )
         /* Affichage des temps des 2 algo dans le fichier */
         // printf("%d\t\t  %lf\t\t  %lf\n", k, temps1 / NB_TEST, temps2 / NB_TEST);
         // fprintf(f_output, "%d\t\t  %lf\t\t  %lf\n", k, temps1 / NB_TEST, temps2 / NB_TEST);
-        printf("%d\t\t  %lf\t%lf\t  %lf\t%lf\n", k, temps1 / NB_TEST, res_prim, temps2 / NB_TEST, res_kruskal);
+        printf("%d\t\t  %lf\t%lf\t  %lf\t%lf\n\n", k, temps1 / NB_TEST, res_prim, temps2 / NB_TEST, res_kruskal);
         fprintf(f_output, "%d\t\t\t  %lf\t%lf\t  %lf\t%lf\n", k, temps1 / NB_TEST, res_prim, temps2 / NB_TEST, res_kruskal);
         if (f_data)
         {
@@ -131,8 +134,6 @@ int main( int argc, char *argv[] )
 
     if (NULL != g1)
         free(g1);
-    // if (NULL != g2)
-    //     free(g2);
     
 
     return 0;

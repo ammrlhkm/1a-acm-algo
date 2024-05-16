@@ -44,13 +44,12 @@ list_edge_t kruskalACM(graph_t g){
     }
     //verfication de l'existence de l'acm
     for(int i=0 ;i< g->numOf_vertices-1;i++){
-        if(p[i]!=p[i+1]) {
+        if(search_parent(i,p,g->numOf_vertices)!=search_parent(i+1,p,g->numOf_vertices)){
             fprintf(stderr,"l'acm n'existe pas le graphe fourni n'est pas connexe \n"); 
             free(p);
             free(l);
-            free(acm);
+            list_edge_delete(acm);
             return NULL;
-            break;
         }
     }
     //Libere la mémoire

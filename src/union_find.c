@@ -25,6 +25,23 @@ partition_t * partition_creation(int n){
     p[n]=search_parent(p[n],p,len);
     return p[n];
      }
+
+// search parent iteratif version
+// la recherche du parent d'un élément si cet élément n'existe pas on retourne -1
+// PARAM :
+// n : l'élément dont on cherche le parent
+// p : le tableau des parents
+// len : la taille du tableau
+int search_parent_iter(int n, partition_t * p,int len){
+    assert(n<=len);     // on verifie si l'élément n existe dans le tableau
+    int i=n;            // on initialise i à n
+    while (p[i]!=i){    // tant que l'élément i n'est pas l'ancetre
+        i=p[i];         // on le remplace par son parent
+    }
+    return i;           // on retourne l'ancetre
+}
+
+
 //la fusion de deux ensembles dont les représentants sont respectivement les éléments i et j
 // fusionner revient à remplacer le parent de tous les éléments dont le représentant est j par i
 void set_fusion(int i,int j,partition_t * p,int len, int* NbrEl){
@@ -50,6 +67,6 @@ void set_fusion(int i,int j,partition_t * p,int len, int* NbrEl){
     //la version ci-dessus est pour la version non optimisé (ie on ne modifie pas les parents au fur et à mesure de la recherche dans la fonction search_parent())
 
 
-     p[j]=i;
+     p[j]=p[i];
    
 }
