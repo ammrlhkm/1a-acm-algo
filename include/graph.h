@@ -9,7 +9,7 @@ typedef struct
 {
   char *name;         // nom du graphe
   int numOf_vertices; // nombre de sommets
-  int numOf_egdes;    // nombre d’arcs
+  int numOf_edges;    // nombre d’arcs
   vertex_t *data;     // tableau des sommets, alloué dynamiquement
 } *graph_t;
 

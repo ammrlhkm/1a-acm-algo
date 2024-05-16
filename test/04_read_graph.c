@@ -207,12 +207,12 @@ void test_read_graph_file(char * graph_file_name,
   
   fprintf(stderr, "\n## Test de la fonction read_graph_file\n");
 
-  graph_t g = read_graph_file(graph_file_name);
+  graph_t g = read_graph_file(graph_file_name, 0);
 
   // Vérification des données lues
   fprintf(stderr, "<= Test : le nombre de sommets et d'arcs lu dans le fichier est correct\n");
   assert( g->numOf_vertices == check_nb_vertices );
-  assert( g->numOf_egdes == check_nb_edges );
+  assert( g->numOf_edges == check_nb_edges );
   fprintf(stderr, "=> Test passé avec succès\n");
 
   // Vérification des données du premier sommet

@@ -28,6 +28,7 @@ void print_list(int l[], int len, char *name) {
 }
 
 list_edge_t primACM_array(int id_depart, graph_t g) {
+    // initialisation : ensemble Atraiter, Atteint, cost, previous_edge
     int *atraiter = (int*)calloc(g->numOf_vertices, sizeof(*atraiter));
     int *atteint = (int*)calloc(g->numOf_vertices, sizeof(*atteint));
     int *cost = (int*)calloc(g->numOf_vertices, sizeof(*cost));
@@ -39,20 +40,20 @@ list_edge_t primACM_array(int id_depart, graph_t g) {
         previous_edge[i].cost = -1;
     }
 
-    cost[id_depart] = 0;
-    atraiter[id_depart] = 1;
+    cost[id_depart] = 0;                                    // mettre le cout du sommet depart à 0
+    atraiter[id_depart] = 1;                                // ajouter le sommet depart à Atraiter
 
     while(!atraiter_is_vide(atraiter, g->numOf_vertices)) {
-        u = minCost(cost, atraiter, g->numOf_vertices);
+        u = minCost(cost, atraiter, g->numOf_vertices);     // rechercher et supprimer le sommet u
+        atraiter[u] = 0;                                    // de plus faible cout d'Atraiter
 
-        atraiter[u] = 0;
-        atteint[u] = 1;
+        atteint[u] = 1;                                     // mettre le sommet u dans Atteint
 
-        for(list_edge_t lx = g->data[u].edges; !list_edge_is_empty(lx); lx = lx->next) {
-            if(atteint[lx->val.id_arrival]!=1 && lx->val.cost < cost[lx->val.id_arrival]) {
+        for(list_edge_t lx = g->data[u].edges; !list_edge_is_empty(lx); lx = lx->next) {        // tous les arcs partant du sommet u
+            if(atteint[lx->val.id_arrival]!=1 && lx->val.cost < cost[lx->val.id_arrival]) {     // l'arc u,v est plus petite que celle qui avait permis d'atteindre v avant ...
                 cost[lx->val.id_arrival] = lx->val.cost;
                 previous_edge[lx->val.id_arrival] = lx->val;
-                atraiter[lx->val.id_arrival] = 1;
+                atraiter[lx->val.id_arrival] = 1;           // ajouter le sommet v dans Atraiter
             }
         }
     }
@@ -63,18 +64,16 @@ list_edge_t primACM_array(int id_depart, graph_t g) {
     list_edge_t acm = list_edge_new();
 
     // vérifier ACM
-    // fprintf(stderr, "\nVérification d'existence d'ACM : ");
     for(int i=0; i<g->numOf_vertices; i++) {
         if(i==id_depart) continue;
-        if(cost[i]==INT_MAX || previous_edge[i].cost==-1) {
+        if(cost[i]==INT_MAX || previous_edge[i].cost==-1) { // si ACM n'existe pas
             free(cost);
             free(previous_edge);
             return acm;
         } 
     }
-    // fprintf(stderr, "ACM existe\n");
 
-    // si ACM existe, on ajoute les sommets dans acm
+    // si ACM existe, on ajoute la liste des arcs composant l'acm
     for(int u= 0; u<g->numOf_vertices; u++) {
         if(previous_edge[u].cost!=-1) {
             acm = list_edge_add_first(acm, previous_edge[u]);
@@ -87,7 +86,8 @@ list_edge_t primACM_array(int id_depart, graph_t g) {
 }
 
 list_edge_t primACM_binHeap(int id_depart, graph_t g) {
-    heap_t atraiter = heap_new(g->numOf_egdes);
+    // initialisation : ensemble Atraiter, Atteint, cost, previous_edge
+    heap_t atraiter = heap_new(g->numOf_edges);
     int *atteint = (int*)calloc(g->numOf_vertices, sizeof(*atteint));
     int *cost = (int*)calloc(g->numOf_vertices, sizeof(*cost));
     edge_t *previous_edge = (edge_t*)calloc(g->numOf_vertices, sizeof(*previous_edge));
@@ -102,19 +102,19 @@ list_edge_t primACM_binHeap(int id_depart, graph_t g) {
         previous_edge[i].cost = -1;
     }
 
-    cost[id_depart] = 0;
+    cost[id_depart] = 0;                            // mettre le cout du sommet depart à 0
     v.edges->val = g->data[id_depart].edges->val;
     v.edges->val.cost = 0;
-    assert(heap_add(v, &atraiter));
+    assert(heap_add(v, &atraiter));                 // ajouter le sommet depart à Atraiter
 
     while(!heap_is_empty(atraiter)) {
-        u = heap_get_min(atraiter);
+        u = heap_get_min(atraiter);                 // rechercher et supprimer le sommet u
+        assert(heap_remove_min(&atraiter));         // de plus faible cout d'Atraiter
 
-        assert(heap_remove_min(&atraiter));
-        atteint[u] = 1;
+        atteint[u] = 1;                             // mettre le sommet u dans Atteint
 
-        for(list_edge_t lx = g->data[u].edges; !list_edge_is_empty(lx); lx = lx->next) {
-            if(atteint[lx->val.id_arrival]!=1 && lx->val.cost < cost[lx->val.id_arrival]) {
+        for(list_edge_t lx = g->data[u].edges; !list_edge_is_empty(lx); lx = lx->next) {            // tous les arcs partant du sommet u
+            if(atteint[lx->val.id_arrival]!=1 && lx->val.cost < cost[lx->val.id_arrival]) {         // l'arc u,v est plus petite que celle qui avait permis d'atteindre v avant ...
                 cost[lx->val.id_arrival] = lx->val.cost;
                 previous_edge[lx->val.id_arrival] = lx->val;
 
@@ -122,7 +122,7 @@ list_edge_t primACM_binHeap(int id_depart, graph_t g) {
                 v.edges->val.id_arrival = g->data[lx->val.id_arrival].edges->val.id_arrival;
                 v.edges->val.cost = lx->val.cost;
                 
-                assert(heap_add(v, &atraiter));
+                assert(heap_add(v, &atraiter));     // ajouter le sommet v dans Atraiter
             }
         }
     }
@@ -130,25 +130,22 @@ list_edge_t primACM_binHeap(int id_depart, graph_t g) {
     v.edges = list_edge_delete(v.edges);
     assert(list_edge_is_empty(v.edges));
     heap_delete(&atraiter);
-    delete_vertex(&v);
+    vertex_delete(&v);
     free(atteint);
 
     list_edge_t acm = list_edge_new();
             
     // vérifier ACM
-    // fprintf(stderr, "\nVérification d'existence d'ACM : ");
     for(int i=0; i<g->numOf_vertices; i++) {
         if(i==id_depart) continue;
         if(cost[i]==INT_MAX || previous_edge[i].cost==-1) { // si ACM n'existe pas
             free(cost);
             free(previous_edge);
             return acm;
-            // fprintf(stderr, "ACM n'existe pas\n");
         } 
     }
-    // fprintf(stderr, "ACM existe\n");
     
-    // si ACM existe, on ajoute les sommets dans acm
+    // si ACM existe, on ajoute la liste des arcs composant l'acm
     for(int u= 0; u<g->numOf_vertices; u++) {
         if(previous_edge[u].cost!=-1) {
             acm = list_edge_add_first(acm, previous_edge[u]);

@@ -79,10 +79,10 @@ typedef struct
 } *GtkWindowGraph;
 
 // Initialize the graphical window and return a pointer to this window
-// g : graph to draw
-// factor : factor to multiply the size of the window
+// g0 : non-oriented graph
+// g1 : oriented graph
 // return : pointer to the window
-GtkWindowGraph ihm_build(graph_t g);
+GtkWindowGraph ihm_build(graph_t g0, graph_t g1);
 // GtkWindowGraph ihm_build(graph_t g, double factor);
 
 // Destroy the graphical window and free the associated memory

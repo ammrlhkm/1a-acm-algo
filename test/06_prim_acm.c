@@ -1,8 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
-
-#include <prim.h>
+#include "prim.h"
 
 #define NB_FILE 3
 
@@ -12,7 +11,7 @@ void test_prim_array() {
     fprintf(stderr, "-----------------------------------------------------------------\n");
     char* test_files[NB_FILE] = {"graphes/graphe0.txt", "graphes/graphe1.txt", "graphes/graphe2.txt"};
     for(int i = 0; i<NB_FILE; i++) {
-        graph_t g = read_graph_file(test_files[i]);
+        graph_t g = read_graph_file(test_files[i], 0);
         list_edge_t acm;
     
         fprintf(stderr, "##### Test de l'algorithme Prim pour graphe%d.txt #####\n", i);
@@ -38,7 +37,7 @@ void test_prim_binHeap() {
 
     char* test_files[NB_FILE] = {"graphes/graphe0.txt", "graphes/graphe1.txt", "graphes/graphe2.txt"};
     for(int i = 0; i<NB_FILE; i++) {
-        graph_t g = read_graph_file(test_files[i]);
+        graph_t g = read_graph_file(test_files[i], 0);
         list_edge_t acm;
     
         fprintf(stderr, "##### Test de l'algorithme Prim pour graphe%d.txt #####\n", i);

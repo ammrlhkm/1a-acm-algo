@@ -68,21 +68,32 @@ int main(int argc, char *argv[])
   else
     fprintf(stderr, "display edges = false\n\n");
 
-  graph_t g = read_graph_file(graph_file_path);
-  if (NULL == g)
-  {
-    fprintf(stderr, "Error while reading the file %s\n", graph_file_path);
-    return EXIT_FAILURE;
-  }
 
   list_edge_t acm_edges;
   int cl;
 
-  cl = clock();
-  if (acm_choice == 0)
+  graph_t g;
+  if (acm_choice == 0) {
+    g = read_graph_file(graph_file_path, 1);
+    if (NULL == g)
+    {
+      fprintf(stderr, "Error while reading the file %s\n", graph_file_path);
+      return EXIT_FAILURE;
+    }
+    cl = clock();
     acm_edges = kruskalACM(g);
-  else
-    acm_edges = primACM_binHeap(graph_get_idDepart_prim(g), g);
+  }
+  else {
+    g = read_graph_file(graph_file_path, 0);
+    if (NULL == g)
+    {
+      fprintf(stderr, "Error while reading the file %s\n", graph_file_path);
+      return EXIT_FAILURE;
+    }
+    int idDepart = graph_get_idDepart_prim(g);
+    cl = clock();
+    acm_edges = primACM_binHeap(idDepart, g);
+  }
 
   cl = clock() - cl;
 

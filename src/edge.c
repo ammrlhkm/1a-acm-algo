@@ -50,7 +50,7 @@ void edge_swap(edge_t* e1, edge_t* e2) {
   memcpy(e1,e2,sizeof(tmp));
   memcpy(e2,&tmp,sizeof(tmp));
 }
-int compare_champs(const void * a,const void * b){
+int edge_compare_champs(const void * a,const void * b){
   const edge_t * el1=(const edge_t *)a;
   const edge_t * el2=(const edge_t *)b;
   if (el1->cost < el2->cost) return -1;

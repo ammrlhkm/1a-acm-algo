@@ -47,7 +47,8 @@ void read_to_var_graph_file( char * graph_file_name,
 // Cette fonction lit un fichier de graphe et retourne un graphe
 // PARAMS :
 //    graph_file_name : chemin vers le fichier de graphe
+//    is_oriented : 1 si le graphe est orienté, 0 sinon
 // RETURN : graphe lu
-graph_t read_graph_file(char * graph_file_name);
+graph_t read_graph_file(char * graph_file_name, int is_oriented);
 
 #endif

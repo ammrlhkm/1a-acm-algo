@@ -98,7 +98,7 @@ void update_label_graph_name(GtkWindowGraph app)
 void update_label_info(GtkWindowGraph app)
 {
     char str[100];
-    sprintf(str, "Vertices: %d\nEdges: %d", app->graph->numOf_vertices, app->graph->numOf_egdes);
+    sprintf(str, "Vertices: %d\nEdges: %d", app->graph->numOf_vertices, app->graph->numOf_edges);
     gtk_label_set_text((GtkLabel *)app->label_info, str);
 }
 
@@ -209,7 +209,7 @@ void calculate_offset(GtkWindowGraph app)
 }
 
 // GtkWindowGraph ihm_build(graph_t g, double factor)
-GtkWindowGraph ihm_build(graph_t g)
+GtkWindowGraph ihm_build(graph_t g0, graph_t g1)
 {
     GtkWindowGraph app = calloc(1, sizeof(*app));
     if (app == NULL)
@@ -217,11 +217,11 @@ GtkWindowGraph ihm_build(graph_t g)
         fprintf(stderr, "ihm_build : malloc failed\n");
         return NULL;
     }
-    app->graph = g;
+    app->graph = g1;
 
-    app->prim_edges = primACM_binHeap(graph_get_idDepart_prim(app->graph), app->graph);
-    // app->kruskal_edges = kruskalACM(app->graph);
-    app->kruskal_edges = list_edge_new();
+    app->prim_edges = primACM_binHeap(graph_get_idDepart_prim(g1), g0);
+    app->kruskal_edges = kruskalACM(g1);
+    // app->kruskal_edges = list_edge_new();
     app->prim_cost = list_edge_total_cost(app->prim_edges);
     app->kruskal_cost = list_edge_total_cost(app->kruskal_edges);
     // fprintf(stderr, "prim_cost = %lf\tkruskal_cost = %lf\n", app->prim_cost, app->kruskal_cost);
@@ -243,10 +243,10 @@ GtkWindowGraph ihm_build(graph_t g)
     app->erase_tolerance = ERASE_TOLERANCE;
     app->acm_choice = NONE;
     app->show_acm = false;
-    app->show_vertex = true;
+    app->show_vertex = false;
     app->show_edge = true;
     app->show_acm_step = false;
-    app->show_edge_text = true;
+    app->show_edge_text = false;
 
     // Create an vertical box at the right of the window
     app->vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
@@ -482,12 +482,12 @@ void ihm_draw_edge(GtkWindowPhelma *win, edge_t edge, double x_start, double y_s
   // Draw a line for the edge
   if (acm_choice == PRIM)
   {
-    ph_gtk_draw_line_width(win, x_start * factor + offset_x, y_start * factor + offset_y, x_end * factor + offset_x, y_end * factor + offset_y, PH_GREEN, EDGE_WIDTH*5);
+    ph_gtk_draw_line_width(win, x_start * factor + offset_x, y_start * factor + offset_y, x_end * factor + offset_x, y_end * factor + offset_y, PH_GREEN, EDGE_WIDTH*2);
     return;
   }
   else if (acm_choice == KRUSKAL)
   {
-    ph_gtk_draw_line_width(win, x_start * factor + offset_x, y_start * factor + offset_y, x_end * factor + offset_x, y_end * factor + offset_y, PH_MAGENTA, EDGE_WIDTH*5);
+    ph_gtk_draw_line_width(win, x_start * factor + offset_x, y_start * factor + offset_y, x_end * factor + offset_x, y_end * factor + offset_y, PH_MAGENTA, EDGE_WIDTH*2);
     return;
   }
   else if (acm_choice == NONE)
@@ -536,7 +536,7 @@ void ihm_draw(GtkWindowGraph app)
     // Print the graph structure
     fprintf(stderr, "app->graph->name = %s\n", app->graph->name);
     fprintf(stderr, "app->graph->numOf_vertices = %d\n", app->graph->numOf_vertices);
-    fprintf(stderr, "app->graph->numOf_egdes = %d\n", app->graph->numOf_egdes);
+    fprintf(stderr, "app->graph->numOf_edges = %d\n", app->graph->numOf_edges);
     */
 
     // Draw the edges

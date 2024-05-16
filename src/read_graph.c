@@ -216,7 +216,7 @@ void read_to_var_graph_file( char * graph_file_name,
   fclose(f);
 }
 
-graph_t read_graph_file(char * graph_file_name) {
+graph_t read_graph_file(char * graph_file_name, int is_oriented) {
   FILE* f;
   graph_t g;
   vertex_t v;
@@ -292,10 +292,12 @@ graph_t read_graph_file(char * graph_file_name) {
     // et edge_cost le coût de l'arc
 
     e1 = edge_new(edge_id_departure, edge_id_arrival, edge_cost);
-    e2 = edge_new(edge_id_arrival, edge_id_departure, edge_cost);
-
     add_edge_to_vertex(&g->data[edge_id_departure], e1);
-    add_edge_to_vertex(&g->data[edge_id_arrival], e2);
+
+    if(is_oriented == 0) {
+      e2 = edge_new(edge_id_arrival, edge_id_departure, edge_cost);
+      add_edge_to_vertex(&g->data[edge_id_arrival], e2);
+    }
 
     // orderedlist_edge_add_in_vertex(&(g->data[edge_id_departure]), e1);
     // orderedlist_edge_add_in_vertex(&(g->data[edge_id_arrival]), e2);

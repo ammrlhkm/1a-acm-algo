@@ -18,7 +18,7 @@ vertex_t vertex_new(char *Name, double X, double Y);
 int vertex_is_empty(vertex_t v);
 
 // fonction qui supprime le sommet et retourne un pointeur null
-void delete_vertex(vertex_t *v);
+void vertex_delete(vertex_t *v);
 
 // fonction qui vérifie si le sommet est valide ie   
 //   - si cost < 0 (on ne manipule que des graphes à valuation positive)

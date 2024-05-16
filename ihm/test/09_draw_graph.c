@@ -78,7 +78,7 @@ int main(int argc, char *argv[])
 
     // Lecture de ce fichier avec read_graph_file
     graph_t g = NULL;
-    g = read_graph_file(graph_file_path);
+    g = read_graph_file(graph_file_path, 0);
     if (NULL == g)
     {
         fprintf(stderr, "Erreur lors de la lecture du fichier %s\n", graph_file_path);

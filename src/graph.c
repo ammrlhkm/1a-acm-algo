@@ -24,7 +24,7 @@ graph_t graph_new(int nb_vertices, int nb_edges, char *name)
     }
     g->name = strdup(name);
     g->numOf_vertices = nb_vertices;
-    g->numOf_egdes = nb_edges;
+    g->numOf_edges = nb_edges;
     g->data = calloc(nb_vertices, sizeof(*g->data));
     if (NULL == g->data)
     {
@@ -44,7 +44,7 @@ void graph_delete(graph_t g)
 
     for (int i = 0; i < g->numOf_vertices; i++)
     {
-        delete_vertex(&g->data[i]);
+        vertex_delete(&g->data[i]);
     }
     free(g->data);
     free(g);
@@ -106,7 +106,7 @@ void graph_print(graph_t g)
     if (NULL == g)
         return;
 
-    printf("Graph with %d vertices and %d edges\n", g->numOf_vertices, g->numOf_egdes);
+    printf("Graph with %d vertices and %d edges\n", g->numOf_vertices, g->numOf_edges);
 
     // Print all vertices
     for (int i = 0; i < g->numOf_vertices; i++)

@@ -3,27 +3,24 @@
 
 #include "graph.h"
 #include "read_graph.h"
-#include "union_find.h"
+// #include "union_find.h"
 
 /*
-    L’algorithme de Prim peut se voir comme la construction des chemins partant d’un point
-    de départ depart, selon des distances croissantes, jusqu’à avoir atteint tous les sommets du graphe. Il
-    construit donc de manière itérative tous les chemins issus du point de départ.
+    L’algorithme de Kruskal procède en examinant les arêtes du graphe. Il commence par trier
+    les arêtes selon les valeurs croissantes.
 
-    L’algorithme s’appuie sur deux notions, associées à chacun des sommets :
-        coût du sommet considéré : la valeur de la dernière arête du chemin le plus court trouvé, à une étape
-        donnée de l’algorithme, pour atteindre ce sommet depuis le sommet depart. À chaque étape, on
-        inclut le sommet dont le coût est minimal. On peut montrer que l’ACM comporte nécessairement
-        cette arête.
+    L’idée de l’algorithme de Kruskal est de considérer au départ les sommets comme des composantes
+    connexes toutes diérentes, et de les connecter entre elles en prenant les arêtes les moins coûteuses au
+    fur et à mesure pour terminer avec une seule composante connexe : les arêtes qui ont servi à relier les
+    composantes connexes forment l’ACM.
     
-        arc précédent le sommet considéré (previous edge) : le dernier arc du chemin le plus court trouvé,
-        à une étape donnée de l’algorithme, pour atteindre ce sommet depuis le sommet depart. Notons
-        qu’en partant du sommet considéré, et en remontant d’arc précédent en arc précédent jusqu’au
-        sommet depart, il est possible de reconstruire ce chemin le plus court.
-    
-    L’algorithme manipule par ailleurs deux ensembles de sommets :
-        Atraiter : contient les sommets qui ont déjà été atteints au moins une fois par un chemin depuis depart.
-        Atteint : contient les sommets qui ont été dénitivement inclus dans l’ACM.
+    Initialement, chaque sommet forme une composante connexe ne contenant qu’un unique sommet.
+    L’algorithme traite les arêtes par ordre croissant de valeur de coût. Pour chaque arête, en commençant
+    donc par l’arête de coût le plus faible, il recherche la composante connexe du sommet de départ et
+    la composante connexe du sommet d’arrivée. Si ces 2 composantes connexes sont identiques, l’arête
+    n’appartient pas à l’ACM, car les deux sommets de cette arête sont déjà reliés entre eux par une autre
+    partie de l’ACM. Si ces 2 composantes connexes sont diérentes, il faut ajouter l’arête à l’ACM et
+    fusionner les 2 composantes connexes en une composante connexe unique.
 */
 list_edge_t kruskalACM( graph_t g);
 

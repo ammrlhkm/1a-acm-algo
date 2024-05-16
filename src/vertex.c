@@ -19,7 +19,7 @@ int vertex_is_empty(vertex_t v) {
 }
 
 // libération du sommet
-void delete_vertex(vertex_t *v) {
+void vertex_delete(vertex_t *v) {
     assert(v != NULL);
     list_edge_delete(v->edges); // on libére d'abord la liste des arcs
     free(v->name); // on libére le nom du sommet

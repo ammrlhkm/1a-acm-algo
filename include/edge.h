@@ -36,6 +36,6 @@ int edge_compare(edge_t*, edge_t*);
 // Echange les éléments pointés par e1 et e2
 void edge_swap(edge_t*, edge_t*) ;
 
-int compare_champs(const void *a,const void *b);
+int edge_compare_champs(const void *a,const void *b);
 
 #endif

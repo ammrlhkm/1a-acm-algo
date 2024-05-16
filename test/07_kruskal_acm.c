@@ -2,63 +2,37 @@
 #include <stdlib.h>
 #include <assert.h>
 #include "kruskal.h"
-#include <time.h>
 
-void test_kruskal0() {
-    graph_t g = read_graph_file("graphes/grapheUSACentral.txt");
-    list_edge_t acm;
-  
-    fprintf(stderr, "## Test de l'algorithme kruskal pour graphe0.txt\n");
+#define NB_FILE 3
 
-    acm = kruskalACM(g);
-    fprintf(stderr, "Liste des arcs construisant l'ACM:\n");
-    // list_edge_print(acm);
-    fprintf(stderr, "Cout total de l'ACM trouvée : %.3lf\n", list_edge_total_cost(acm));
+void test_kruskal() {
+    fprintf(stderr, "-----------------------------------------------------------------\n");
+    fprintf(stderr, "-------------------- KRUSKAL par union find ---------------------\n");
+    fprintf(stderr, "-----------------------------------------------------------------\n");
 
-    graph_delete(g);
-    list_edge_delete(acm);
-}
-
-void test_kruskal1() {
-    graph_t g = read_graph_file("graphes/graphe1.txt");
-    list_edge_t acm;
-
-    fprintf(stderr, "## Test de l'algorithme kruskal pour graphe1.txt\n");
-
-    acm = kruskalACM(g);
-    fprintf(stderr, "Liste des arcs construisant l'ACM:\n");
-    //list_edge_print(acm);
-    fprintf(stderr, "Cout total de l'ACM trouvée : %.3lf\n", list_edge_total_cost(acm));
+    char* test_files[NB_FILE] = {"graphes/graphe0.txt", "graphes/graphe1.txt", "graphes/graphe2.txt"};
+    for(int i = 0; i<NB_FILE; i++) {
+        graph_t g = read_graph_file(test_files[i], 1);
+        list_edge_t acm;
     
-    graph_delete(g);
-    list_edge_delete(acm); 
-}
+        fprintf(stderr, "##### Test de l'algorithme Kruskal pour graphe%d.txt #####\n", i);
 
-void test_kruskal2() {
-    graph_t g = read_graph_file("graphes/graphe2.txt");
-    list_edge_t acm;
+        acm = kruskalACM(g);
 
-    fprintf(stderr, "## Test de l'algorithme kruskal pour graphe2.txt\n");
+        fprintf(stderr, "Liste des arcs construisant l'ACM:\n");
+        list_edge_print(acm);
+        fprintf(stderr, "Cout total de l'ACM trouvée : %.3lf\n", list_edge_total_cost(acm));
 
-    acm = kruskalACM(g);
-    fprintf(stderr, "Liste des arcs construisant l'ACM:\n");
-    //list_edge_print(acm);
-    fprintf(stderr, "Cout total de l'ACM trouvée : %.3lf\n", list_edge_total_cost(acm));
-
-    graph_delete(g);
-    list_edge_delete(acm);
+        graph_delete(g);
+        list_edge_delete(acm);
+        puts("");
+    }
 }
 
 int main() {
-  double avant=clock();
-  test_kruskal0();
-  double apres=clock();
-  printf("%f \n",(double)(apres-avant)/CLOCKS_PER_SEC);
-  puts("");
- /*  test_kruskal1();
-  puts("");
-  test_kruskal2();  
-  puts(""); */
+    test_kruskal();
+    puts("");
+
 
   fprintf(stderr, "Tests du fichier 07_kruskal_acm.c passés avec succès\n");
 

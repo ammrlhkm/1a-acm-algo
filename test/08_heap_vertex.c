@@ -47,8 +47,8 @@ void test_heap_vertex_basic() {
   printf("----------------------------------------------\n");
   printf("Liberation de tous les tas\n");
   printf("----------------------------------------------\n");
-  delete_vertex(&v1);
-  delete_vertex(&v2);
+  vertex_delete(&v1);
+  vertex_delete(&v2);
   heap_delete(&r);
 
   fprintf(stderr, "<= Test : le tas est libérée\n");
@@ -132,10 +132,10 @@ void test_heap_vertex_advanced() {
   printf("----------------------------------------------\n");
   printf("Liberation de tous les tas\n");
   printf("----------------------------------------------\n");
-  delete_vertex(&v1);
-  delete_vertex(&v2);
-  delete_vertex(&v3);
-  delete_vertex(&v4);
+  vertex_delete(&v1);
+  vertex_delete(&v2);
+  vertex_delete(&v3);
+  vertex_delete(&v4);
   heap_delete(&r);
 
   fprintf(stderr, "<= Test : le tas est libérée\n");

@@ -19,15 +19,18 @@ int main(int argc, char *argv[])
     char *graph_file_path = argv[1];
 
     GtkWindowGraph win;
-    graph_t g;
+    graph_t g0, g1;
 
     fprintf(stderr, "## Test des fonctions basiques du module draw_graph\n");
 
     fprintf(stderr, "<= Test : initialisation de la fenêtre graphique\n");
-    g = read_graph_file(graph_file_path);
-    assert(NULL != g);
+    g0 = read_graph_file(graph_file_path, 0);
+    assert(NULL != g0);
+    g1 = read_graph_file(graph_file_path, 0);
+    assert(NULL != g1);
+
     // win = ihm_build(g, FACTOR);
-    win = ihm_build(g);
+    win = ihm_build(g0, g1);
     assert(NULL != win);
     fprintf(stderr, "=> Test passé avec succès\n");
 
@@ -67,7 +70,8 @@ int main(int argc, char *argv[])
 
 
     // Libération de la mémoire
-    graph_delete(g);
+    graph_delete(g0);
+    graph_delete(g1);
     // gtk_main_quit();
     win->window = ph_gtk_destroy_windows(win->window);
     free(win);

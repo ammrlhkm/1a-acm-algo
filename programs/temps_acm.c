@@ -31,7 +31,7 @@ int main( int argc, char *argv[] )
     double temps1, temps2;
     double res_prim, res_kruskal;
     FILE *f_data, *f_output;
-    graph_t *g1/*, *g2 */;
+    graph_t *g0, *g1;
     int j, k;
 
     /*  Nombre maximal d'elements  */
@@ -44,9 +44,9 @@ int main( int argc, char *argv[] )
         total_number = MAX_DIM_SELECTION;
 
     /* Allocation de la memoire pour les tableaux */
+    g0 = calloc(NB_TEST, sizeof(*g0));
     g1 = calloc(NB_TEST, sizeof(*g1));
-    // g2 = calloc(NB_TEST, sizeof(*g2));
-    if (NULL == g1 /*|| NULL == g2*/)
+    if (NULL == g1 || NULL == g0)
     {
         fprintf(stderr, "Erreur allocation memoire\n");
         return 1;
@@ -86,10 +86,12 @@ int main( int argc, char *argv[] )
             char cmd[100];
             sprintf(cmd, "./programs/gen_graph_file 0 10000 %d 3 graphes/graphe_temps.txt", k);
             system(cmd);
-            g1[j] = read_graph_file("graphes/graphe_temps.txt");
+            g0[j] = read_graph_file("graphes/graphe_temps.txt", 0);
+            g1[j] = read_graph_file("graphes/graphe_temps.txt", 1);
 
+            int idDepart = graph_get_idDepart_prim(g0[j]);
             avant = clock();
-            list_edge_t list_cost = primACM_binHeap(graph_get_idDepart_prim(g1[j]), g1[j]);
+            list_edge_t list_cost = primACM_binHeap(idDepart, g0[j]);
             res_prim = list_edge_total_cost(list_cost);
             apres = clock();
             temps1 += (double)(apres - avant) / CLOCKS_PER_SEC;
@@ -102,6 +104,7 @@ int main( int argc, char *argv[] )
             temps2 += (double)(apres - avant) / CLOCKS_PER_SEC;
             list_cost = list_edge_delete(list_cost);
 
+            graph_delete(g0[j]);
             graph_delete(g1[j]);
 
             remove("graphes/graphe_temps.txt");
@@ -132,6 +135,8 @@ int main( int argc, char *argv[] )
         fclose(f_output);
     }
 
+    if (NULL != g0)
+        free(g0);
     if (NULL != g1)
         free(g1);
     
