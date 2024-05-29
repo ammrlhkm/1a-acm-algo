@@ -111,8 +111,9 @@ list_edge_t kruskalACM(graph_t g){
     }
 
     // verfication de l'existence de l'acm
+    int racine=search_parent(0,p,g->numOf_vertices);
     for(int i=0 ;i< g->numOf_vertices-1;i++){
-        if(search_parent_iter(i, p, g->numOf_vertices)!=search_parent_iter(i+1, p, g->numOf_vertices)){
+        if(racine!=search_parent_iter(i, p, g->numOf_vertices)){
             free(NbrEl);
             free(p);
             free(l);
