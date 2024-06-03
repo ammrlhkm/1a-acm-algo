@@ -7,12 +7,12 @@
 
 ## Description
 
-Cet projet a été réalisé dans le cadre de la module de structure de données et algorithmes de première année à Grenoble INP - Phelma.  
+Ce projet a été réalisé dans le cadre du module de structure de données et algorithmes de première année à Grenoble INP - Phelma.  
 
 Il a pour but de réaliser un programme en C qui permet de calculer un arbre couvrant minimal (**ACM**) d'un graphe non orienté. Pour cela, nous avons utilisé l'algorithme de **Kruskal** et l'algorithme de **Prim**. Ensuite, nous avons comparé les performances de ces deux algorithmes en fonction des sommets.
 
 Les objectifs atteints pour ce projet sont les suivants :
-- Implémentation d'un structure de données pour les graphes
+- Implémentation d'une structure de données pour les graphes
 - Implémentation de l'algorithme de **Kruskal** et de l'algorithme de **Prim** pour calculer l'ACM
 - Comparaison des performances des deux algorithmes en fonction du nombre de sommets
 
@@ -90,6 +90,6 @@ Il contient des informations sur la configuration initiale du projet, la compila
 
 ## Rapport
 
-Le rapport final du projet est disponible dans le fichier [rapport/Rapport-Projet.pdf](rapport/Rapport-Projet.pdf).
+Le rapport final du projet est disponible dans le fichier [rapport/Rapport-Projet.pdf](rapport/Rapport_Projet.pdf).
 
 Vous pouvez également consulter le fichier [rapport/Agile-Project-Plan.xlsx](rapport/Agile-Project-Plan.xlsx) pour voir le plan de projet Agile.

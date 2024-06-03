@@ -69,7 +69,7 @@ $ make clean && make && sudo make install && make tests
 
 ### Configuration de Visual Studio Code
 
-L’utilisation de gdb depuis VSCode par simple clic suppose suppose que vous ayez installé l'extension dashboard, donc faites d'abord :
+L’utilisation de gdb depuis VSCode par simple clic suppose que vous ayez installé l'extension dashboard, donc faites d'abord :
 
 * Sur la machine virtuelle :
 ```bash
@@ -92,9 +92,9 @@ Ne PAS modifier le Makefile.inst, ni le répertoire .vscode, ni le répertoire t
 
 Les exécutables de test (du répertoire `test`) seront compilé en "mode debug" : ils pourront être exécutés confortablement dans un debugger.
 
-Les exécuttables "livrables" (du répertoire `programs`) seront compilé sans "mode debug" et avec les options d'optimisation du compilateur : ils pourront être utilisés pour tester les performances de votre code.
+Les exécutables "livrables" (du répertoire `programs`) seront compilé sans "mode debug" et avec les options d'optimisation du compilateur : ils pourront être utilisés pour tester les performances de votre code.
 
-**attention : tous les fichiers .c des répertoires `src`, `programs` et `test` seront compilés automatiquement. Si un de vos fichiers est en cours de développement et empêche la compilation, renommez-le temporairement en .ctmp ou déplacez le ailleurs, par exemple dans ressources/**
+**Attention : tous les fichiers .c des répertoires `src`, `programs` et `test` seront compilés automatiquement. Si un de vos fichiers est en cours de développement et empêche la compilation, renommez-le temporairement en .ctmp ou déplacez-le ailleurs, par exemple dans ressources/**
 
 ### Exécution automatique des tests dans le Terminal
 
@@ -208,7 +208,7 @@ Les résultats sont affichés dans un fichier texte `ressources/results/temps_ca
 
 
 ### Programme `acm_draw`
-Pour compiler et executer l'interface graphique, il suffit de taper la commande suivante :
+Pour compiler et exécuter l'interface graphique, il suffit de taper la commande suivante :
 ```bash
 $ make ihm/programs/acm_draw
 $ ./ihm/programs/acm_draw <graph_file_path>
